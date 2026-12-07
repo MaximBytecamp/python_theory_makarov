@@ -28,7 +28,7 @@
 
         <dl class="passport">
           <div><dt>Категория</dt><dd>Генераторы</dd></div>
-          <div><dt>Уровень</dt><dd>Продвинутый</dd></div>
+          <div><dt>Уровень</dt><dd>Средний</dd></div>
           <div><dt>Связанные темы</dt><dd>yield, итераторы, рекурсия</dd></div>
           <div><dt>Зачем это знать</dt><dd>Собирать генераторы из генераторов без лишнего кода</dd></div>
         </dl>
@@ -44,12 +44,10 @@
             <li><a href="#s6">Сравнение двух записей</a></li>
             <li><a href="#s7">Источником может быть любой итерируемый объект</a></li>
             <li><a href="#s8">Рекурсия: разбор вложенной структуры</a></li>
-            <li><a href="#s9">Что ещё делегируется</a></li>
-            <li><a href="#s10">Возвращаемое значение подгенератора</a></li>
-            <li><a href="#s11">Когда нужен обычный цикл</a></li>
-            <li><a href="#s12">Частые ошибки</a></li>
-            <li><a href="#s13">Проверьте себя</a></li>
-            <li><a href="#s14">Шпаргалка</a></li>
+            <li><a href="#s9">Когда нужен обычный цикл</a></li>
+            <li><a href="#s10">Частые ошибки</a></li>
+            <li><a href="#s11">Проверьте себя</a></li>
+            <li><a href="#s12">Шпаргалка</a></li>
           </ol>
         </nav>
 
@@ -67,7 +65,7 @@
         <p>Каждая строка лишь создаёт генераторный объект и тут же его теряет. Ни одного значения наружу не выйдет, а сама <code>up_and_down</code> вообще не будет генератором — в её теле нет <code>yield</code>.</p>
 
         <h2 id="s3"><span class="sec">§3</span>Команда yield from</h2>
-        <p>Решает задачу команда <code>yield from</code>: она <span class="term">делегирует</span> перебор — передаёт управление внутреннему генератору и выпускает наружу все его значения, одно за другим, как если бы их выдавал внешний генератор.</p>
+        <p>Команда <code>yield from</code> <span class="term">делегирует</span> перебор внутреннему генератору. Она выпускает наружу его значения одно за другим, как если бы их выдавал внешний генератор.</p>
         <figure class="code">
           <figcaption><span>Синтаксис</span><span>одна строка вместо цикла</span></figcaption>
 <pre>yield from итерируемый_объект</pre>
@@ -118,12 +116,10 @@
             <tbody>
               <tr><td>две строки на каждый источник</td><td>одна строка</td></tr>
               <tr><td>заводится лишняя переменная</td><td>переменная не нужна</td></tr>
-              <tr><td>передаёт только значения</td><td>передаёт также <code>send()</code>, исключения и <code>close()</code></td></tr>
-              <tr><td>результат подгенератора теряется</td><td>результат доступен через присваивание</td></tr>
             </tbody>
           </table>
         </div>
-        <p>Для простого перебора обе записи равносильны. Различия из последних двух строк проявляются в сопрограммах из главы 7.3 — там ручной цикл уже не эквивалент.</p>
+        <p>Для передачи значений без изменений обе записи дают одинаковый результат. <code>yield from</code> короче и прямо показывает делегирование.</p>
 
         <h2 id="s7"><span class="sec">§7</span>Источником может быть любой итерируемый объект</h2>
         <p>После <code>yield from</code> необязательно стоит генератор — годится всё, что перебирается.</p>
@@ -156,49 +152,7 @@
         <figure class="code code--out"><figcaption><span>Вывод</span><span>любая глубина вложенности</span></figcaption><pre>[1, 2, 3, 4, 5, 6, 7]</pre></figure>
         <p>Без делегирования такую функцию пришлось бы писать заметно длиннее: каждый уровень вложенности требовал бы своего цикла-посредника. Здесь же вся рекурсия умещается в одну строку.</p>
 
-        <h2 id="s9"><span class="sec">§9</span>Что ещё делегируется</h2>
-        <p><code>yield from</code> передаёт вниз не только запросы значений. Пока внешний генератор стоит на этой строке, между вызывающим кодом и внутренним генератором устанавливается прямой канал.</p>
-        <div class="table-scroll">
-          <table>
-            <thead><tr><th>Действие снаружи</th><th>Куда попадает</th></tr></thead>
-            <tbody>
-              <tr><td><code>next()</code></td><td>во внутренний генератор</td></tr>
-              <tr><td><code>send(value)</code></td><td>во внутренний генератор</td></tr>
-              <tr><td><code>close()</code></td><td>закрывает внутренний, затем внешний</td></tr>
-              <tr><td>исключение через <code>throw()</code></td><td>возбуждается внутри внутреннего</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>Внешний генератор на это время становится прозрачным. Ручной цикл <code>for x in gen: yield x</code> такой прозрачности не даёт: присланные значения дошли бы только до него и дальше не пошли.</p>
-
-        <h2 id="s10"><span class="sec">§10</span>Возвращаемое значение подгенератора</h2>
-        <p>Генератор может завершиться командой <code>return</code> со значением. При обычном переборе это значение недоступно, но <code>yield from</code> его подхватывает.</p>
-        <figure class="code">
-          <figcaption><span>main.py</span><span>внутренний генератор возвращает итог</span></figcaption>
-<pre><span class="k">def</span> <span class="f">inner</span>():
-    total = <span class="n">0</span>
-    <span class="k">while</span> <span class="k">True</span>:
-        value = <span class="k">yield</span>
-        <span class="k">if</span> value <span class="k">is</span> <span class="k">None</span>:
-            <span class="k">return</span> total
-        total += value
-
-<span class="k">def</span> <span class="f">outer</span>():
-    result = <span class="k">yield from</span> <span class="f">inner</span>()
-    <span class="f">print</span>(<span class="s">"подгенератор вернул:"</span>, result)
-    <span class="k">yield</span> result
-
-gen = <span class="f">outer</span>()
-<span class="f">next</span>(gen)
-gen.send(<span class="n">5</span>)
-gen.send(<span class="n">7</span>)
-<span class="f">print</span>(gen.send(<span class="k">None</span>))</pre>
-        </figure>
-        <figure class="code code--out"><figcaption><span>Вывод</span><span>итог перешёл во внешний генератор</span></figcaption><pre>подгенератор вернул: 12
-12</pre></figure>
-        <p>Запись <code>result = yield from inner()</code> читается так: отдавать наружу всё, что выдаёт <code>inner</code>, а когда тот завершится — забрать его возвращённое значение. Это и делает <code>yield from</code> механизмом делегирования, а не просто сокращением цикла.</p>
-
-        <h2 id="s11"><span class="sec">§11</span>Когда нужен обычный цикл</h2>
+        <h2 id="s9"><span class="sec">§9</span>Когда нужен обычный цикл</h2>
         <p><code>yield from</code> подходит только тогда, когда значения передаются <b>без изменений</b>. Как только с ними нужно что-то сделать — отфильтровать, преобразовать, пронумеровать — возвращается обычный цикл.</p>
         <figure class="code">
           <figcaption><span>Сравнение</span><span>прозрачная передача и обработка</span></figcaption>
@@ -209,7 +163,7 @@ for x in countup(n):               только чётные,
         yield x * 2</pre>
         </figure>
 
-        <h2 id="s12"><span class="sec">§12</span>Частые ошибки</h2>
+        <h2 id="s10"><span class="sec">§10</span>Частые ошибки</h2>
         <div class="table-scroll errors-table">
           <table>
             <thead><tr><th>Что написано</th><th>Что произойдёт</th><th>Как правильно</th></tr></thead>
@@ -219,29 +173,26 @@ for x in countup(n):               только чётные,
               <tr><td><code>yield from 5</code></td><td><code>TypeError</code>: число не перебирается</td><td>передавать итерируемый объект</td></tr>
               <tr><td><code>return countup(n)</code> внутри генератора</td><td>завершит генератор, значения не выйдут наружу</td><td><code>yield from</code></td></tr>
               <tr><td>ждать от <code>yield from</code> изменения значений</td><td>они передаются как есть</td><td>писать цикл с обработкой</td></tr>
-              <tr><td>цикл-посредник в сопрограмме</td><td><code>send()</code> не дойдёт до внутреннего генератора</td><td><code>yield from</code> устанавливает прямой канал</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h2 id="s13"><span class="sec">§13</span>Проверьте себя</h2>
+        <h2 id="s11"><span class="sec">§11</span>Проверьте себя</h2>
         <details><summary>Почему нельзя просто вызвать генератор внутри другого генератора?</summary><p>Вызов лишь создаёт генераторный объект. Функция с <code>yield</code> не выполняется сама — ею должен управлять внешний код.</p></details>
         <details><summary>Какой цикл заменяет <code>yield from</code>?</summary><p>Цикл-посредник <code>for x in gen: yield x</code>, который получает значение и сразу отдаёт его дальше.</p></details>
         <details><summary>Что может стоять после <code>yield from</code>?</summary><p>Любой итерируемый объект: генератор, список, кортеж, строка, словарь.</p></details>
-        <details><summary>Чем <code>yield from</code> отличается от цикла-посредника?</summary><p>Он передаёт вниз ещё и <code>send()</code>, <code>close()</code> и исключения, а также забирает значение, возвращённое подгенератором через <code>return</code>.</p></details>
-        <details><summary>Как получить возвращённое подгенератором значение?</summary><p>Записать результат делегирования: <code>result = yield from inner()</code>.</p></details>
+        <details><summary>Когда вместо <code>yield from</code> нужен обычный цикл?</summary><p>Когда каждое значение нужно изменить, отфильтровать или дополнить перед выдачей.</p></details>
 
-        <h2 id="s14"><span class="sec">§14</span>Шпаргалка</h2>
+        <h2 id="s12"><span class="sec">§12</span>Шпаргалка</h2>
         <div class="cheat">
           <div><b>Делегирование</b><code>yield from generator()</code></div>
           <div><b>Из коллекции</b><code>yield from [1, 2, 3]</code></div>
           <div><b>Рекурсия</b><code>yield from flatten(item)</code></div>
-          <div><b>С результатом</b><code>result = yield from inner()</code></div>
           <div><b>Равносильно</b><code>for x in gen: yield x</code></div>
         </div>
 
         <h3>Итог главы</h3>
-        <p>Функция с <code>yield</code> не работает без внешнего управления, поэтому вызвать один генератор из другого напрямую нельзя. <code>yield from</code> делегирует перебор: передаёт управление внутреннему источнику и выпускает его значения наружу без изменений. Заодно она заменяет цикл-посредник, поддерживает рекурсию в одну строку, пропускает вниз <code>send()</code>, <code>close()</code> и исключения и забирает значение, возвращённое подгенератором. Как только значения нужно обрабатывать, а не просто пропускать, вместо неё пишут обычный цикл.</p>
+        <p>Функция с <code>yield</code> не работает без внешнего управления. Поэтому простой вызов внутреннего генератора не выдаёт его значения. <code>yield from</code> передаёт их наружу без изменений, заменяет цикл-посредник и помогает рекурсивно обходить вложенные структуры. Если каждое значение нужно обработать, используют обычный цикл.</p>
         <div class="pager">
           <a href="../84-zavershenie-generatora/index.html">← 7.4 Завершение генератора</a>
           <a href="../../index.html">К содержанию справочника</a>

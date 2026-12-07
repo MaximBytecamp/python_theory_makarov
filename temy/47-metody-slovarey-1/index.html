@@ -40,21 +40,15 @@
             <li><a href="#s2">По умолчанию — ключи</a></li>
             <li><a href="#s3">len(): число пар</a></li>
             <li><a href="#s4">min() и max()</a></li>
-            <li><a href="#s5">Ключ с наибольшим значением</a></li>
-            <li><a href="#s6">sum()</a></li>
-            <li><a href="#s7">sorted(): три варианта</a></li>
-            <li><a href="#s8">Сортировка по значению</a></li>
-            <li><a href="#s9">all() и any()</a></li>
-            <li><a href="#s10">enumerate() и reversed()</a></li>
-            <li><a href="#s11">zip(): из двух списков</a></li>
-            <li><a href="#s12">map() и filter()</a></li>
-            <li><a href="#s13">dict.fromkeys()</a></li>
-            <li><a href="#s14">Ловушка общего значения</a></li>
-            <li><a href="#s15">get() не создаёт ключ</a></li>
-            <li><a href="#s16">items() — представление</a></li>
-            <li><a href="#s17">Частые ошибки</a></li>
-            <li><a href="#s18">Проверьте себя</a></li>
-            <li><a href="#s19">Шпаргалка</a></li>
+            <li><a href="#s5">sum()</a></li>
+            <li><a href="#s6">sorted(): три варианта</a></li>
+            <li><a href="#s7">dict.fromkeys()</a></li>
+            <li><a href="#s8">Ловушка общего значения</a></li>
+            <li><a href="#s9">get() не создаёт ключ</a></li>
+            <li><a href="#s10">items() — представление</a></li>
+            <li><a href="#s11">Частые ошибки</a></li>
+            <li><a href="#s12">Проверьте себя</a></li>
+            <li><a href="#s13">Шпаргалка</a></li>
           </ol>
         </nav>
 
@@ -81,7 +75,7 @@ prices            → "book", "pen"                ключи
 prices.values()   → 900, 120                     значения
 prices.items()    → ("book", 900), ("pen", 120)  пары</pre>
         </figure>
-        <p>Это правило действует везде: в <code>for</code>, в <code>sorted()</code>, в <code>max()</code>, в <code>sum()</code>, в <code>list()</code>. Прежде чем вызвать любую функцию, стоит задать себе один вопрос: с чем она должна работать — и дописать <code>.values()</code> или <code>.items()</code>, если ответ не «с ключами».</p>
+        <p>Это правило действует везде: в <code>for</code>, в <code>sorted()</code>, в <code>max()</code>, в <code>sum()</code>, в <code>list()</code>. Перед вызовом функции определите, с чем она должна работать. Если не с ключами, добавьте <code>.values()</code> или <code>.items()</code>.</p>
 
         <h2 id="s3"><span class="sec">§3</span>len(): число пар</h2>
         <figure class="code">
@@ -103,32 +97,9 @@ prices.items()    → ("book", 900), ("pen", 120)  пары</pre>
         </figure>
         <figure class="code code--out"><figcaption><span>Вывод</span><span>последнее имя по алфавиту и наибольший балл</span></figcaption><pre>Oleg
 95</pre></figure>
-        <p>Первая строка сравнивает строки-ключи по правилам главы 5.1 — то есть по кодовым точкам, и «Oleg» побеждает просто потому, что <code>O</code> идёт после <code>A</code> и <code>M</code>. К баллам это отношения не имеет. Вторая строка даёт максимальный балл, но уже не говорит, чей он.</p>
+        <p>Первая строка сравнивает строки-ключи по порядку символов, и «Oleg» побеждает просто потому, что <code>O</code> идёт после <code>A</code> и <code>M</code>. К баллам это отношения не имеет. Вторая строка даёт максимальный балл, но уже не говорит, чей он.</p>
 
-        <h2 id="s5"><span class="sec">§5</span>Ключ с наибольшим значением</h2>
-        <p>Обычно нужен именно третий вариант: не имя и не балл по отдельности, а <b>имя того, у кого балл наибольший</b>.</p>
-        <figure class="code">
-          <figcaption><span>main.py</span><span>кандидаты — ключи, сравнение — по значениям</span></figcaption>
-<pre>scores = {<span class="s">"Max"</span>: <span class="n">82</span>, <span class="s">"Anna"</span>: <span class="n">95</span>, <span class="s">"Oleg"</span>: <span class="n">74</span>}
-
-<span class="f">print</span>(<span class="f">max</span>(scores, key=scores.get))
-<span class="f">print</span>(<span class="f">min</span>(scores, key=scores.get))</pre>
-        </figure>
-        <figure class="code code--out"><figcaption><span>Вывод</span><span>лучший и худший результат</span></figcaption><pre>Anna
-Oleg</pre></figure>
-        <p>Разберём запись. Перебираются по-прежнему ключи, но параметр <code>key</code> сообщает: «сравнивай их не напрямую, а по результату <code>scores.get</code> от каждого». Метод <code>get</code> передаётся <b>без скобок</b> — как значение, а не как вызов. Подробно этот приём разбирается в главе 6.10.</p>
-        <div class="table-scroll">
-          <table>
-            <thead><tr><th>Запись</th><th>Что вернёт</th></tr></thead>
-            <tbody>
-              <tr><td><code>max(scores)</code></td><td>наибольший ключ</td></tr>
-              <tr><td><code>max(scores.values())</code></td><td>наибольшее значение</td></tr>
-              <tr><td><code>max(scores, key=scores.get)</code></td><td>ключ, у которого наибольшее значение</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2 id="s6"><span class="sec">§6</span>sum()</h2>
+        <h2 id="s5"><span class="sec">§5</span>sum()</h2>
         <p>Складывать имеет смысл значения, поэтому <code>values()</code> здесь обязателен.</p>
         <figure class="code">
           <figcaption><span>main.py</span><span>стоимость корзины</span></figcaption>
@@ -147,7 +118,7 @@ Oleg</pre></figure>
         </figure>
         <p>Повезло не всегда: если ключи числовые, ошибки не будет — просто сложатся не те числа.</p>
 
-        <h2 id="s7"><span class="sec">§7</span>sorted(): три варианта</h2>
+        <h2 id="s6"><span class="sec">§6</span>sorted(): три варианта</h2>
         <p>Функция возвращает <b>список</b> и не меняет словарь. Что окажется в списке — снова зависит от области.</p>
         <figure class="code">
           <figcaption><span>main.py</span><span>ключи, значения и пары</span></figcaption>
@@ -160,89 +131,22 @@ Oleg</pre></figure>
         <figure class="code code--out"><figcaption><span>Вывод</span><span>три разных списка</span></figcaption><pre>['bag', 'book', 'pen']
 [120, 900, 2400]
 [('bag', 2400), ('book', 900), ('pen', 120)]</pre></figure>
-        <p>Третья строка сортирует пары, а кортежи сравниваются по первому элементу — то есть по ключу. Чтобы упорядочить по значению, нужен <code>key</code>.</p>
+        <p>Третья строка сортирует пары, а кортежи сравниваются по первому элементу — то есть по ключу. Так можно получить пары в порядке ключей.</p>
 
-        <h2 id="s8"><span class="sec">§8</span>Сортировка по значению</h2>
-        <figure class="code">
-          <figcaption><span>main.py</span><span>два способа получить один порядок</span></figcaption>
-<pre>prices = {<span class="s">"book"</span>: <span class="n">900</span>, <span class="s">"pen"</span>: <span class="n">120</span>, <span class="s">"bag"</span>: <span class="n">2400</span>}
-
-<span class="f">print</span>(<span class="f">sorted</span>(prices, key=prices.get))
-<span class="f">print</span>(<span class="f">sorted</span>(prices.items(), key=<span class="k">lambda</span> item: item[<span class="n">1</span>]))</pre>
-        </figure>
-        <figure class="code code--out"><figcaption><span>Вывод</span><span>ключи по возрастанию цены и полные пары</span></figcaption><pre>['pen', 'book', 'bag']
-[('pen', 120), ('book', 900), ('bag', 2400)]</pre></figure>
-        <p>Первый способ короче, но даёт только ключи. Второй сохраняет и значение: <code>item</code> — это пара <code>(ключ, значение)</code>, а <code>item[1]</code> — её значение. Запись <code>lambda</code> разбирается в главе 6.9; пока достаточно читать её как «взять из пары второй элемент».</p>
-
-        <h2 id="s9"><span class="sec">§9</span>all() и any()</h2>
-        <p>Эти функции сворачивают набор проверок в одно значение и почти всегда применяются к <code>values()</code>.</p>
-        <figure class="code">
-          <figcaption><span>main.py</span><span>состояния заданий</span></figcaption>
-<pre>completed = {<span class="s">"theory"</span>: <span class="k">True</span>, <span class="s">"practice"</span>: <span class="k">False</span>, <span class="s">"test"</span>: <span class="k">True</span>}
-
-<span class="f">print</span>(<span class="f">all</span>(completed.values()))
-<span class="f">print</span>(<span class="f">any</span>(completed.values()))</pre>
-        </figure>
-        <figure class="code code--out"><figcaption><span>Вывод</span><span>не всё сделано, но хоть что-то — да</span></figcaption><pre>False
-True</pre></figure>
-        <p>Истинность считается по правилам главы 3.16, поэтому годятся не только <code>True</code> и <code>False</code>: пустая строка, ноль и пустой список тоже ложны. У пустой коллекции результаты запоминают отдельно: <code>all([])</code> — <code>True</code>, <code>any([])</code> — <code>False</code>.</p>
-
-        <h2 id="s10"><span class="sec">§10</span>enumerate() и reversed()</h2>
-        <p>Обе функции опираются на порядок добавления пар, который словарь сохраняет.</p>
-        <figure class="code">
-          <figcaption><span>main.py</span><span>нумерация ключей с конца</span></figcaption>
-<pre>stages = {<span class="s">"draft"</span>: <span class="n">1</span>, <span class="s">"review"</span>: <span class="n">2</span>, <span class="s">"done"</span>: <span class="n">3</span>}
-
-<span class="k">for</span> number, key <span class="k">in</span> <span class="f">enumerate</span>(<span class="f">reversed</span>(stages), start=<span class="n">1</span>):
-    <span class="f">print</span>(number, key)</pre>
-        </figure>
-        <figure class="code code--out"><figcaption><span>Вывод</span><span>обратный порядок добавления</span></figcaption><pre>1 done
-2 review
-3 draft</pre></figure>
-        <p>Здесь снова перебираются ключи: <code>reversed(stages)</code> разворачивает именно их. Для пар в обратном порядке нужен <code>reversed(stages.items())</code>.</p>
-
-        <h2 id="s11"><span class="sec">§11</span>zip(): из двух списков</h2>
-        <p>Самый частый способ построить словарь из параллельных данных.</p>
-        <figure class="code">
-          <figcaption><span>main.py</span><span>имена и баллы лежали отдельно</span></figcaption>
-<pre>names = [<span class="s">"Max"</span>, <span class="s">"Anna"</span>, <span class="s">"Oleg"</span>]
-scores = [<span class="n">82</span>, <span class="n">95</span>, <span class="n">74</span>]
-
-<span class="f">print</span>(<span class="f">dict</span>(<span class="f">zip</span>(names, scores)))</pre>
-        </figure>
-        <figure class="code code--out"><figcaption><span>Вывод</span><span>три пары</span></figcaption><pre>{'Max': 82, 'Anna': 95, 'Oleg': 74}</pre></figure>
-        <p><code>zip()</code> заканчивает работу вместе с самой короткой последовательностью — лишние элементы молча отбрасываются. Если списки должны быть одинаковой длины, это стоит проверить заранее.</p>
-
-        <h2 id="s12"><span class="sec">§12</span>map() и filter()</h2>
-        <p>Эти функции тоже перебирают переданный объект, поэтому и здесь нужно указать область.</p>
-        <figure class="code">
-          <figcaption><span>main.py</span><span>скидка на значения и отбор пар</span></figcaption>
-<pre>prices = {<span class="s">"book"</span>: <span class="n">900</span>, <span class="s">"pen"</span>: <span class="n">120</span>, <span class="s">"bag"</span>: <span class="n">2400</span>}
-
-discounted = <span class="f">list</span>(<span class="f">map</span>(<span class="k">lambda</span> price: price * <span class="n">0.9</span>, prices.values()))
-expensive = <span class="f">dict</span>(<span class="f">filter</span>(<span class="k">lambda</span> item: item[<span class="n">1</span>] &gt;= <span class="n">500</span>, prices.items()))
-
-<span class="f">print</span>(discounted)
-<span class="f">print</span>(expensive)</pre>
-        </figure>
-        <figure class="code code--out"><figcaption><span>Вывод</span><span>список значений и новый словарь</span></figcaption><pre>[810.0, 108.0, 2160.0]
-{'book': 900, 'bag': 2400}</pre></figure>
-        <p>Обратите внимание на разницу: <code>map()</code> по значениям теряет ключи, поэтому результат — список. <code>filter()</code> по парам их сохраняет, и результат можно снова свернуть в словарь. Ту же работу короче делает словарное включение из главы 4.10.</p>
-
-        <h2 id="s13"><span class="sec">§13</span>dict.fromkeys()</h2>
+        <h2 id="s7"><span class="sec">§7</span>dict.fromkeys()</h2>
         <p>Метод создаёт словарь из набора ключей с одинаковым начальным значением.</p>
         <figure class="code">
-          <figcaption><span>main.py</span><span>заготовка формы</span></figcaption>
-<pre>fields = (<span class="s">"name"</span>, <span class="s">"email"</span>, <span class="s">"phone"</span>)
-form = <span class="f">dict</span>.fromkeys(fields, <span class="k">None</span>)
+          <figcaption><span>main.py</span><span>начальные остатки</span></figcaption>
+<pre>products = (<span class="s">"book"</span>, <span class="s">"pen"</span>, <span class="s">"bag"</span>)
+stock = <span class="f">dict</span>.fromkeys(products, <span class="n">0</span>)
 
-<span class="f">print</span>(form)</pre>
+<span class="f">print</span>(stock)</pre>
         </figure>
-        <figure class="code code--out"><figcaption><span>Вывод</span><span>три ключа, значения пусты</span></figcaption><pre>{'name': None, 'email': None, 'phone': None}</pre></figure>
-        <p>Второй аргумент необязателен: без него все значения станут <code>None</code>. Обратите внимание на форму записи — <code>dict.fromkeys()</code> вызывается у самого типа, а не у существующего словаря.</p>
+        <figure class="code code--out"><figcaption><span>Вывод</span><span>одно начальное значение</span></figcaption><pre>{'book': 0, 'pen': 0, 'bag': 0}</pre></figure>
+        <p>Второй аргумент задаёт начальное значение для каждого ключа. Обратите внимание на форму записи — <code>dict.fromkeys()</code> вызывается у самого типа, а не у существующего словаря.</p>
 
-        <h2 id="s14"><span class="sec">§14</span>Ловушка общего значения</h2>
-        <p>Метод ставит во все пары <b>один и тот же объект</b>. Для <code>None</code> и чисел это незаметно — они неизменяемы. Для списка последствия наглядны.</p>
+        <h2 id="s8"><span class="sec">§8</span>Ловушка общего значения</h2>
+        <p>Метод ставит во все пары <b>один и тот же объект</b>. Для чисел и строк это незаметно — они неизменяемы. Для списка последствия наглядны.</p>
         <figure class="code">
           <figcaption><span>main.py</span><span>добавляем в один ключ</span></figcaption>
 <pre>groups = <span class="f">dict</span>.fromkeys([<span class="s">"a"</span>, <span class="s">"b"</span>], [])
@@ -251,17 +155,19 @@ groups[<span class="s">"a"</span>].append(<span class="n">1</span>)
 <span class="f">print</span>(groups)</pre>
         </figure>
         <figure class="code code--out"><figcaption><span>Вывод</span><span>изменились оба</span></figcaption><pre>{'a': [1], 'b': [1]}</pre></figure>
-        <p>Это та же история, что с двумя именами одного списка из главы 3.10: список создан один раз, а ссылок на него теперь две. Решение — словарное включение, которое создаёт новый список на каждом шаге.</p>
+        <p>Это та же история, что с двумя именами одного списка из главы 3.10: список создан один раз, а ссылок на него теперь две. Создадим отдельный список для каждого ключа в цикле.</p>
         <figure class="code">
           <figcaption><span>main.py</span><span>независимые списки</span></figcaption>
-<pre>groups = {key: [] <span class="k">for</span> key <span class="k">in</span> [<span class="s">"a"</span>, <span class="s">"b"</span>]}
+<pre>groups = {}
+<span class="k">for</span> key <span class="k">in</span> [<span class="s">"a"</span>, <span class="s">"b"</span>]:
+    groups[key] = []
 groups[<span class="s">"a"</span>].append(<span class="n">1</span>)
 
 <span class="f">print</span>(groups)</pre>
         </figure>
         <figure class="code code--out"><figcaption><span>Вывод</span><span>затронут только один ключ</span></figcaption><pre>{'a': [1], 'b': []}</pre></figure>
 
-        <h2 id="s15"><span class="sec">§15</span>get() не создаёт ключ</h2>
+        <h2 id="s9"><span class="sec">§9</span>get() не создаёт ключ</h2>
         <p>Метод <code>get()</code> разбирался в главе 4.2, но одну его особенность стоит подчеркнуть отдельно: он только читает.</p>
         <figure class="code">
           <figcaption><span>main.py</span><span>после чтения словарь прежний</span></figcaption>
@@ -271,9 +177,9 @@ user.get(<span class="s">"age"</span>, <span class="n">0</span>)
 <span class="f">print</span>(user)</pre>
         </figure>
         <figure class="code code--out"><figcaption><span>Вывод</span><span>ключ age не появился</span></figcaption><pre>{'name': 'Max'}</pre></figure>
-        <p>Запасное значение существует только внутри выражения. Поэтому счётчик из главы 4.2 и записывают в две операции: <code>counts[word] = counts.get(word, 0) + 1</code> — сначала прочитать, потом присвоить. Метод, который читает и сразу создаёт ключ, называется <code>setdefault()</code> и разбирается в главе 4.4.</p>
+        <p>Запасное значение существует только внутри выражения. Поэтому счётчик из главы 4.2 и записывают в две операции: <code>counts[word] = counts.get(word, 0) + 1</code> — сначала прочитать, потом присвоить.</p>
 
-        <h2 id="s16"><span class="sec">§16</span>items() — представление</h2>
+        <h2 id="s10"><span class="sec">§10</span>items() — представление</h2>
         <p><code>items()</code> возвращает не список, а <span class="term">представление</span> — динамическое окно в словарь.</p>
         <figure class="code">
           <figcaption><span>main.py</span><span>обращение по индексу</span></figcaption>
@@ -292,47 +198,40 @@ user.get(<span class="s">"age"</span>, <span class="n">0</span>)
         </figure>
         <figure class="code code--out"><figcaption><span>Вывод</span><span>две пары</span></figcaption><pre>book: 900 ₽
 pen: 120 ₽</pre></figure>
-        <p>Если нужен именно список — с индексами и срезами, — представление оборачивают: <code>list(prices.items())</code>. Чем «динамическое» отличается от обычного и почему это важно, разбирается в главе 4.4.</p>
+        <p>Если нужен именно список — с индексами и срезами, — представление оборачивают: <code>list(prices.items())</code>.</p>
 
-        <h2 id="s17"><span class="sec">§17</span>Частые ошибки</h2>
+        <h2 id="s11"><span class="sec">§11</span>Частые ошибки</h2>
         <div class="table-scroll errors-table">
           <table>
             <thead><tr><th>Что написано</th><th>Что произойдёт</th><th>Как правильно</th></tr></thead>
             <tbody>
               <tr><td><code>sum(prices)</code> при строковых ключах</td><td><code>TypeError</code>: складываются ключи</td><td><code>sum(prices.values())</code></td></tr>
               <tr><td><code>sum(prices)</code> при числовых ключах</td><td>ошибки нет, сложатся не те числа</td><td>всегда указывать область явно</td></tr>
-              <tr><td><code>max(scores)</code> для лучшего балла</td><td>сравнятся имена по алфавиту</td><td><code>max(scores, key=scores.get)</code></td></tr>
-              <tr><td><code>max(scores, key=scores.get())</code></td><td><code>TypeError</code>: метод вызван, а не передан</td><td><code>key=scores.get</code> без скобок</td></tr>
-              <tr><td><code>sorted(prices.items())</code> для порядка по цене</td><td>отсортируется по ключам</td><td>добавить <code>key=lambda item: item[1]</code></td></tr>
+              <tr><td><code>max(scores)</code> для лучшего балла</td><td>сравнятся имена</td><td><code>max(scores.values())</code></td></tr>
               <tr><td><code>prices.items()[0]</code></td><td><code>TypeError</code>: представление не индексируется</td><td><code>list(prices.items())[0]</code></td></tr>
-              <tr><td><code>dict.fromkeys(keys, [])</code></td><td>все ключи разделят один список</td><td><code>{key: [] for key in keys}</code></td></tr>
-              <tr><td>ждать, что <code>get()</code> создаст ключ</td><td>словарь не изменится</td><td>присвоить значение или <code>setdefault()</code></td></tr>
+              <tr><td><code>dict.fromkeys(keys, [])</code></td><td>все ключи разделят один список</td><td>создать отдельный список для каждого ключа в цикле</td></tr>
+              <tr><td>ждать, что <code>get()</code> создаст ключ</td><td>словарь не изменится</td><td>присвоить значение</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h2 id="s18"><span class="sec">§18</span>Проверьте себя</h2>
+        <h2 id="s12"><span class="sec">§12</span>Проверьте себя</h2>
         <details><summary>Что перебирает <code>sorted(data)</code>, если <code>data</code> — словарь?</summary><p>Ключи. Для значений нужен <code>sorted(data.values())</code>, для пар — <code>sorted(data.items())</code>.</p></details>
-        <details><summary>Чем <code>max(scores)</code> отличается от <code>max(scores, key=scores.get)</code>?</summary><p>Первое сравнивает сами ключи и вернёт последний по алфавиту. Второе тоже перебирает ключи, но сравнивает их по значениям, и вернёт ключ с наибольшим значением.</p></details>
-        <details><summary>Почему <code>key=scores.get</code> пишется без скобок?</summary><p>Передаётся сама функция, а вызывать её для каждого элемента будет <code>max()</code>. Со скобками метод выполнился бы сразу и без аргумента.</p></details>
         <details><summary>Меняет ли <code>get()</code> словарь?</summary><p>Нет. Метод только читает существующее значение или возвращает запасное — новый ключ при этом не появляется.</p></details>
         <details><summary>Почему <code>dict.fromkeys(keys, [])</code> опасен?</summary><p>Все ключи получают один и тот же список, поэтому изменение через один ключ видно через остальные.</p></details>
         <details><summary>Почему <code>prices.items()[0]</code> не работает?</summary><p><code>items()</code> возвращает представление, а не список: у него нет индексов. Нужен <code>list(prices.items())[0]</code>.</p></details>
 
-        <h2 id="s19"><span class="sec">§19</span>Шпаргалка</h2>
+        <h2 id="s13"><span class="sec">§13</span>Шпаргалка</h2>
         <div class="cheat">
           <div><b>Размер</b><code>len(data)</code></div>
           <div><b>Сумма значений</b><code>sum(data.values())</code></div>
           <div><b>Максимум значения</b><code>max(data.values())</code></div>
-          <div><b>Ключ максимума</b><code>max(data, key=data.get)</code></div>
-          <div><b>По значению</b><code>sorted(data, key=data.get)</code></div>
-          <div><b>Из двух списков</b><code>dict(zip(keys, values))</code></div>
           <div><b>Заготовка</b><code>dict.fromkeys(keys, 0)</code></div>
           <div><b>Список пар</b><code>list(data.items())</code></div>
         </div>
 
         <h3>Итог главы</h3>
-        <p>Универсальные функции работают со словарём так же, как со списком, но по умолчанию перебирают ключи — и решение «ключи, значения или пары» нужно принимать перед каждым вызовом. Параметр <code>key</code> позволяет перебирать одно, а сравнивать по другому: так находят ключ с наибольшим значением и сортируют словарь по значениям. <code>dict.fromkeys()</code> кладёт во все пары один и тот же объект, поэтому для изменяемых значений нужно включение, а <code>get()</code> только читает и ключей не создаёт.</p>
+        <p>При переборе словаря напрямую функции получают ключи. Для работы со значениями используйте <code>values()</code>, для пар — <code>items()</code>. Метод <code>get()</code> читает значение, не добавляя ключ, а <code>dict.fromkeys()</code> использует одно общее значение для всех ключей.</p>
         <div class="pager">
           <a href="../46-slovari/index.html">← 4.2 Словари</a>
           <a href="../../index.html">К содержанию справочника</a>

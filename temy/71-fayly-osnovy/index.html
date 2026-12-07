@@ -80,7 +80,7 @@
               <path d="M294 206 L300 216 L306 206 Z" fill="#2D7FC1"/>
               <path d="M312 206 L318 216 L324 206 Z" fill="#2D7FC1"/>
               <path d="M330 206 L336 216 L342 206 Z" fill="#2D7FC1"/>
-              <text x="356" y="120" class="viz-svg-label" font-size="12" fill="#2D7FC1">write()</text>
+              <text x="356" y="120" class="viz-svg-label" font-size="12" fill="#2D7FC1">сохранение</text>
 
               <ellipse cx="280" cy="248" rx="230" ry="42" fill="#fff" stroke="#020835" stroke-width="3"/>
               <rect x="150" y="222" width="260" height="30" fill="#BFE2F5" stroke="#020835" stroke-width="2"/>
@@ -147,7 +147,7 @@
             </tbody>
           </table>
         </div>
-        <p>Чтобы прочитать данные из конца файла последовательно, придётся прочитать всё, что идёт перед ними. Прямой доступ позволяет перескочить к любому месту — этим занимаются методы <code>seek()</code> и <code>tell()</code> из главы 8.11. Большинство задач решается последовательным чтением, и с него начинаются следующие главы.</p>
+        <p>Чтобы прочитать данные из конца файла последовательно, придётся пройти всё, что находится перед ними. При прямом доступе программа сразу устанавливает нужную позицию. Для большинства текстовых задач достаточно последовательного чтения.</p>
 
         <h2 id="s5"><span class="sec">§5</span>Файловый объект</h2>
         <p>Программа не работает с диском напрямую. Чтобы обратиться к файлу, она создаёт в оперативной памяти <span class="term">файловый объект</span> — посредника, через которого идут все операции.</p>
@@ -157,7 +157,7 @@
    file            в оперативной          "data.txt"
                        памяти</pre>
         </figure>
-        <p>Файловый объект хранит не содержимое файла, а сведения о нём: путь, режим, кодировку и текущую позицию чтения. Именно он предоставляет методы <code>read()</code>, <code>write()</code>, <code>close()</code> и остальные.</p>
+        <p>Файловый объект хранит не содержимое файла, а сведения о нём: путь, режим, кодировку и состояние подключения к файлу. Через этот объект программа позже будет читать и записывать данные.</p>
 
         <h2 id="s6"><span class="sec">§6</span>Функция open()</h2>
         <p>Файловый объект создаёт функция <code>open()</code>. Минимально ей нужно имя файла, обычно указывают также режим и кодировку.</p>
@@ -191,21 +191,18 @@ file.close()</pre>
             </tbody>
           </table>
         </div>
-        <p>К режиму добавляется буква <code>b</code> для двоичного файла: <code>"rb"</code>, <code>"wb"</code>. Строчка <code>"w"</code> в таблице выделена не зря — это самая разрушительная операция в теме, и ей посвящена глава 8.6. Режим <code>"x"</code> подробно разбирается в главе 8.13.</p>
+        <p>К режиму добавляется буква <code>b</code> для двоичного файла: <code>"rb"</code>, <code>"wb"</code>. Особого внимания требует <code>"w"</code>: существующее содержимое стирается уже при открытии.</p>
 
         <h2 id="s8"><span class="sec">§8</span>Кодировка при открытии</h2>
         <p>Для текстового файла кодировку указывают явно — тем же аргументом <code>encoding</code>, о котором шла речь в главе 5.4.</p>
         <figure class="code">
-          <figcaption><span>main.py</span><span>один файл, два взгляда</span></figcaption>
-<pre><span class="k">with</span> <span class="f">open</span>(<span class="s">"demo.txt"</span>, <span class="s">"rb"</span>) <span class="k">as</span> binary:
-    <span class="f">print</span>(binary.read())
-
-<span class="k">with</span> <span class="f">open</span>(<span class="s">"demo.txt"</span>, <span class="s">"r"</span>, encoding=<span class="s">"utf-8"</span>) <span class="k">as</span> text:
-    <span class="f">print</span>(<span class="f">repr</span>(text.read()))</pre>
+          <figcaption><span>main.py</span><span>открываем текстовый файл в UTF-8</span></figcaption>
+<pre>file = <span class="f">open</span>(<span class="s">"demo.txt"</span>, <span class="s">"w"</span>, encoding=<span class="s">"utf-8"</span>)
+<span class="f">print</span>(file.encoding)
+file.close()</pre>
         </figure>
-        <figure class="code code--out"><figcaption><span>Вывод</span><span>для файла со словом «строка»</span></figcaption><pre>b'\xd1\x81\xd1\x82\xd1\x80\xd0\xbe\xd0\xba\xd0\xb0\n'
-'строка\n'</pre></figure>
-        <p>Двоичный режим отдаёт сырые байты, текстовый — уже декодированную строку. Без явного <code>encoding</code> Python возьмёт кодировку системы, и на другом компьютере файл прочитается иначе.</p>
+        <figure class="code code--out"><figcaption><span>Вывод</span><span>кодировка файлового объекта</span></figcaption><pre>utf-8</pre></figure>
+        <p>Аргумент <code>encoding</code> сохраняется в файловом объекте. Без него Python использует кодировку системы, поэтому один и тот же текст может по-разному читаться на разных компьютерах.</p>
 
         <h2 id="s9"><span class="sec">§9</span>Атрибуты файлового объекта</h2>
         <figure class="code">
@@ -228,19 +225,17 @@ False</pre></figure>
         <h2 id="s10"><span class="sec">§10</span>Закрытие файла</h2>
         <p>Открытый файл занимает ресурс операционной системы, и его нужно освободить. Это делает метод <code>close()</code>.</p>
         <figure class="code">
-          <figcaption><span>main.py</span><span>работа с закрытым файлом</span></figcaption>
+          <figcaption><span>main.py</span><span>состояние после close()</span></figcaption>
 <pre>file = <span class="f">open</span>(<span class="s">"demo.txt"</span>, <span class="s">"w"</span>, encoding=<span class="s">"utf-8"</span>)
 file.close()
 
-<span class="f">print</span>(file.closed)
-file.write(<span class="s">"ещё"</span>)</pre>
+<span class="f">print</span>(file.closed)</pre>
         </figure>
         <figure class="code code--out">
-          <figcaption><span>Вывод и ошибка</span><span>объект существует, но нерабочий</span></figcaption>
-<pre>True
-ValueError: I/O operation on closed file.</pre>
+          <figcaption><span>Вывод</span><span>файл закрыт</span></figcaption>
+<pre>True</pre>
         </figure>
-        <p>Закрытие важно и по другой причине: записанные данные могут какое-то время оставаться в буфере и попасть на диск только при закрытии. Подробно про буфер — глава 8.12.</p>
+        <p>После закрытия файловый объект остаётся в переменной, но операции чтения и записи через него больше недоступны. Кроме того, закрытие передаёт операционной системе данные, которые ещё находились в памяти программы.</p>
 
         <h2 id="s11"><span class="sec">§11</span>Ошибки при открытии</h2>
         <p><code>open()</code> — операция, зависящая от внешнего мира, поэтому она может не удаться. Все такие ошибки наследуют от <code>OSError</code> из главы 8.3.</p>
@@ -271,12 +266,11 @@ ValueError: I/O operation on closed file.</pre>
           <figcaption><span>main.py</span><span>close() не выполнится</span></figcaption>
 <pre>file = <span class="f">open</span>(<span class="s">"demo.txt"</span>, <span class="s">"w"</span>, encoding=<span class="s">"utf-8"</span>)
 
-file.write(<span class="s">"начало"</span>)
 result = <span class="n">10</span> / <span class="n">0</span>          <span class="c"># исключение</span>
 
 file.close()               <span class="c"># сюда управление не дойдёт</span></pre>
         </figure>
-        <p>Исключение прерывает выполнение, и файл остаётся открытым. Записанное может не попасть на диск, а ресурс не освободится. Формально это чинится через <code>finally</code> из главы 8.1, но в Python есть более короткое и надёжное решение — контекстный менеджер <code>with</code>, которому посвящена следующая глава. Именно поэтому в примерах выше уже встречалась запись <code>with open(...) as file</code>.</p>
+        <p>Исключение прерывает выполнение, и вызов <code>close()</code> пропускается. Пока файл остаётся открытым, часть записанных данных может оставаться в буфере. Для гарантированного закрытия можно поместить <code>close()</code> в блок <code>finally</code>, знакомый по главе 8.1.</p>
 
         <h2 id="s13"><span class="sec">§13</span>Частые ошибки</h2>
         <div class="table-scroll errors-table">
@@ -286,8 +280,8 @@ file.close()               <span class="c"># сюда управление не 
               <tr><td><code>open(path, "w")</code> для чтения</td><td>файл будет очищен</td><td><code>open(path, "r")</code></td></tr>
               <tr><td><code>open(path)</code> без <code>encoding</code></td><td>на другой машине текст прочитается иначе</td><td><code>encoding="utf-8"</code></td></tr>
               <tr><td>работа с файлом после <code>close()</code></td><td><code>ValueError: I/O operation on closed file</code></td><td>открыть заново</td></tr>
-              <tr><td>забыть <code>close()</code></td><td>данные могут не попасть на диск</td><td>использовать <code>with</code></td></tr>
-              <tr><td><code>close()</code> после кода, который может упасть</td><td>при ошибке не выполнится</td><td><code>with</code> или <code>finally</code></td></tr>
+              <tr><td>забыть <code>close()</code></td><td>часть данных может оставаться в буфере</td><td>закрывать файл после работы</td></tr>
+              <tr><td><code>close()</code> после кода, который может упасть</td><td>при ошибке не выполнится</td><td>поместить закрытие в <code>finally</code></td></tr>
               <tr><td>читать двоичный файл в текстовом режиме</td><td><code>UnicodeDecodeError</code></td><td>режим <code>"rb"</code></td></tr>
               <tr><td>ждать от текстового файла хранения чисел</td><td>там символы, а не числа</td><td>преобразовывать через <code>int()</code> при чтении</td></tr>
             </tbody>
@@ -314,7 +308,7 @@ file.close()               <span class="c"># сюда управление не 
         </div>
 
         <h3>Итог главы</h3>
-        <p>Файл делает данные постоянными: они переживают завершение программы. Работа с ним идёт через файловый объект, который создаёт <code>open()</code> и который хранит путь, режим, кодировку и позицию. Режим определяет и права, и разрушительность операции: <code>"w"</code> стирает существующее содержимое. Кодировку для текстовых файлов указывают явно, иначе результат зависит от настроек машины. Открытый файл нужно закрывать, но <code>close()</code> не выполнится при исключении — надёжное решение даёт следующая глава.</p>
+        <p>Файл делает данные постоянными: они переживают завершение программы. Работа с ним идёт через файловый объект, который создаёт <code>open()</code> и который хранит путь, режим, кодировку и позицию. Режим определяет и права, и разрушительность операции: <code>"w"</code> стирает существующее содержимое. Кодировку для текстовых файлов указывают явно. Открытый файл нужно закрывать; блок <code>finally</code> поможет выполнить закрытие даже при ошибке.</p>
         <div class="pager">
           <a href="../70-ierarhiya-isklyucheniy/index.html">← 8.3 Иерархия исключений</a>
           <a href="../../index.html">К содержанию справочника</a>

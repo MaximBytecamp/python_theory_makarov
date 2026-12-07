@@ -23,14 +23,14 @@
         <header class="chapter-head">
           <span class="chapter-num">3.1</span>
           <h1>Коллекции в Python</h1>
-          <p class="lead">Коллекция хранит группу значений под одним именем. Выбор между списком, кортежем, множеством и словарём зависит от того, важны ли порядок, изменение, уникальность и обращение по ключу.</p>
+          <p class="lead">Коллекция хранит группу значений под одним именем. Начнём со списка: научимся находить и изменять его элементы и узнавать их количество.</p>
         </header>
 
         <dl class="passport">
           <div><dt>Категория</dt><dd>Структуры данных</dd></div>
           <div><dt>Уровень</dt><dd>Начальный</dd></div>
-          <div><dt>Связанные темы</dt><dd>Типы данных, for, индексы</dd></div>
-          <div><dt>Зачем это знать</dt><dd>Хранить и обрабатывать группы значений</dd></div>
+          <div><dt>Связанные темы</dt><dd>Типы данных, переменные, индексы</dd></div>
+          <div><dt>Зачем это знать</dt><dd>Хранить несколько значений под одним именем</dd></div>
         </dl>
 
         <nav class="contents">
@@ -38,21 +38,14 @@
           <ol>
             <li><a href="#s1">Зачем нужны коллекции</a></li>
             <li><a href="#s2">Что такое коллекция</a></li>
-            <li><a href="#s3">Четыре основных вида</a></li>
+            <li><a href="#s3">Создание списка</a></li>
             <li><a href="#s4">Список и индексы</a></li>
             <li><a href="#s5">Отрицательные индексы</a></li>
             <li><a href="#s6">len(): длина коллекции</a></li>
             <li><a href="#s7">Изменение списка</a></li>
-            <li><a href="#s8">Перебор циклом</a></li>
-            <li><a href="#s9">Порядок и доступ</a></li>
-            <li><a href="#s10">Изменяемость</a></li>
-            <li><a href="#s11">Разные типы элементов</a></li>
-            <li><a href="#s12">Вложенные коллекции</a></li>
-            <li><a href="#s13">Строка как последовательность</a></li>
-            <li><a href="#s14">Как выбрать коллекцию</a></li>
-            <li><a href="#s15">Частые ошибки</a></li>
-            <li><a href="#s16">Проверьте себя</a></li>
-            <li><a href="#s17">Шпаргалка</a></li>
+            <li><a href="#s8">Частые ошибки</a></li>
+            <li><a href="#s9">Проверьте себя</a></li>
+            <li><a href="#s10">Шпаргалка</a></li>
           </ol>
         </nav>
 
@@ -65,20 +58,14 @@ temperature_2 = <span class="n">21</span>
 temperature_3 = <span class="n">17</span>
 <span class="c"># ...и так далее</span></pre>
         </figure>
-        <p>Такой код невозможно обработать циклом, нельзя посчитать среднее одной строкой и нельзя расширить до тридцати дней, не переписав всю программу. Коллекция решает это одним именем:</p>
-        <figure class="code">
-          <figcaption><span>main.py</span><span>одно имя на все значения</span></figcaption>
-<pre>temperatures = [<span class="n">18</span>, <span class="n">21</span>, <span class="n">17</span>, <span class="n">23</span>]
-
-<span class="f">print</span>(<span class="f">sum</span>(temperatures))
-<span class="f">print</span>(<span class="f">max</span>(temperatures))</pre>
-        </figure>
-        <figure class="code code--out"><figcaption><span>Вывод</span><span>сумма и максимум</span></figcaption><pre>79
-23</pre></figure>
-        <p>Количество значений при этом больше не влияет на длину кода: те же две строки работают и для четырёх, и для тысячи измерений.</p>
+        <p>Список позволяет хранить измерения под одним именем:</p>
+        <figure class="code"><figcaption><span>main.py</span><span>одно имя для нескольких значений</span></figcaption><pre>temperatures = [18, 21, 17, 23]
+print(temperatures)</pre></figure>
+        <figure class="code code--out"><figcaption><span>Вывод</span><span>четыре измерения</span></figcaption><pre>[18, 21, 17, 23]</pre></figure>
+        <p>Квадратные скобки обозначают список, а запятые отделяют его элементы.</p>
 
         <h2 id="s2"><span class="sec">§2</span>Что такое коллекция</h2>
-        <p><span class="term">Коллекция</span> — структура для хранения нескольких элементов. С коллекцией можно добавлять и удалять значения, искать их, изменять и перебирать циклом — конкретные возможности зависят от её типа.</p>
+        <p><span class="term">Коллекция</span> — структура для хранения нескольких элементов. В этой главе используется список: его элементы стоят в определённом порядке и доступны по индексам.</p>
         <figure class="code">
           <figcaption><span>Схема</span><span>одно имя — группа данных</span></figcaption>
 <pre>одно значение:   temperature  = 18
@@ -86,20 +73,8 @@ temperature_3 = <span class="n">17</span>
         </figure>
         <p>Имя коллекции по традиции ставят во множественное число: <code>temperatures</code>, <code>names</code>, <code>prices</code>. Это сразу подсказывает читателю кода, что внутри не одно значение.</p>
 
-        <h2 id="s3"><span class="sec">§3</span>Четыре основных вида</h2>
-        <div class="table-scroll">
-          <table>
-            <thead><tr><th>Тип</th><th>Запись</th><th>Главная особенность</th></tr></thead>
-            <tbody>
-              <tr><td><code>list</code></td><td><code>[10, 20, 30]</code></td><td>упорядоченный изменяемый список</td></tr>
-              <tr><td><code>tuple</code></td><td><code>(10, 20, 30)</code></td><td>упорядоченная неизменяемая последовательность</td></tr>
-              <tr><td><code>set</code></td><td><code>{10, 20, 30}</code></td><td>неупорядоченный набор уникальных элементов</td></tr>
-              <tr><td><code>dict</code></td><td><code>{"name": "Alex"}</code></td><td>пары «ключ — значение»</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>Скобки различаются: квадратные у списка, круглые у кортежа, фигурные у множества и словаря. Дополнительные структуры, например <code>deque</code> и <code>namedtuple</code>, находятся в стандартной библиотеке и изучаются после основных коллекций.</p>
-        <p>Основной инструмент начинающего — список. Дальше в главе разбирается прежде всего он.</p>
+        <h2 id="s3"><span class="sec">§3</span>Создание списка</h2>
+        <p>Запишите элементы в квадратных скобках через запятую и присвойте список переменной: <code>numbers = [10, 20, 30]</code>. Пустой список записывается так: <code>numbers = []</code>.</p>
 
         <h2 id="s4"><span class="sec">§4</span>Список и индексы</h2>
         <p><span class="term">Список</span> — упорядоченная изменяемая коллекция. Каждый элемент занимает позицию с числовым индексом, а первый индекс равен нулю.</p>
@@ -164,128 +139,9 @@ numbers[<span class="n">1</span>] = <span class="n">50</span>
 <span class="f">print</span>(numbers)</pre>
         </figure>
         <figure class="code code--out"><figcaption><span>Вывод</span><span>список изменён</span></figcaption><pre>[10, 50, 30]</pre></figure>
-        <p>Слева от знака <code>=</code> запись <code>numbers[1]</code> означает не «взять значение», а «указать ячейку для записи». Подробно этот механизм разбирается в главе 3.6.</p>
+        <p>Слева от знака <code>=</code> запись <code>numbers[1]</code> указывает позицию для нового значения. После присваивания остальные элементы остаются прежними.</p>
 
-        <h2 id="s8"><span class="sec">§8</span>Перебор циклом</h2>
-        <p>Главная причина складывать данные в коллекцию — возможность обработать их одним циклом, независимо от количества. Сам цикл подробно разбирается в главах 3.2–3.4; здесь достаточно увидеть, ради чего он нужен.</p>
-        <figure class="code">
-          <figcaption><span>main.py</span><span>каждый элемент по очереди</span></figcaption>
-<pre>temperatures = [<span class="n">18</span>, <span class="n">21</span>, <span class="n">17</span>, <span class="n">23</span>]
-
-<span class="k">for</span> temperature <span class="k">in</span> temperatures:
-    <span class="f">print</span>(temperature)</pre>
-        </figure>
-        <figure class="code code--out"><figcaption><span>Вывод</span><span>четыре повтора</span></figcaption><pre>18
-21
-17
-23</pre></figure>
-        <p>Переменная цикла получает значение очередного элемента. Имя для неё берут в единственном числе — <code>temperature</code> при списке <code>temperatures</code>, — и код читается как фраза: «для каждой температуры из температур».</p>
-        <p>Если нужны не значения, а позиции, используют форму <code>for index in range(len(items))</code> — ей посвящена глава 3.6.</p>
-
-        <h2 id="s9"><span class="sec">§9</span>Порядок и доступ</h2>
-        <div class="table-scroll">
-          <table>
-            <thead><tr><th>Коллекция</th><th>Порядок</th><th>Как обращаются к элементу</th></tr></thead>
-            <tbody>
-              <tr><td><code>list</code>, <code>tuple</code>, <code>str</code></td><td>позиции идут последовательно</td><td>по числовому индексу</td></tr>
-              <tr><td><code>dict</code></td><td>сохраняет порядок добавления</td><td>по ключу, а не по позиции</td></tr>
-              <tr><td><code>set</code></td><td>порядок не предназначен для позиционного доступа</td><td>обычного индекса нет</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>У словаря порядок добавления сохраняется, но запись <code>dictionary[0]</code> означает поиск ключа <code>0</code>, а не первого элемента. У множества индексов нет вовсе: <code>{1, 2, 3}[0]</code> вызовет <code>TypeError</code>.</p>
-
-        <h2 id="s10"><span class="sec">§10</span>Изменяемость</h2>
-        <p>Изменяемые коллекции можно обновлять после создания. Неизменяемые нельзя менять по частям — для другого содержимого создают новый объект.</p>
-        <div class="table-scroll">
-          <table>
-            <thead><tr><th>Изменяемые</th><th>Неизменяемые</th></tr></thead>
-            <tbody><tr><td><code>list</code>, <code>dict</code>, <code>set</code>, <code>deque</code></td><td><code>tuple</code>, <code>str</code>, <code>frozenset</code></td></tr></tbody>
-          </table>
-        </div>
-        <figure class="code">
-          <figcaption><span>main.py</span><span>кортеж читается, но не меняется</span></figcaption>
-<pre>point = (<span class="n">10</span>, <span class="n">20</span>)
-<span class="f">print</span>(point[<span class="n">0</span>])
-
-<span class="c"># point[0] = 5  →  TypeError</span></pre>
-        </figure>
-        <figure class="code code--out"><figcaption><span>Вывод</span><span>чтение разрешено</span></figcaption><pre>10</pre></figure>
-        <p>Неизменяемость — не ограничение, а гарантия. Кортеж уместен там, где данные не должны меняться случайно: координаты точки, дата, пара «широта и долгота».</p>
-
-        <h2 id="s11"><span class="sec">§11</span>Разные типы элементов</h2>
-        <p>Список может хранить значения разных типов одновременно.</p>
-        <figure class="code">
-          <figcaption><span>main.py</span><span>смешанный список</span></figcaption>
-<pre>data = [<span class="n">10</span>, <span class="s">"Python"</span>, <span class="k">True</span>, <span class="n">3.14</span>]
-<span class="f">print</span>(data)</pre>
-        </figure>
-        <figure class="code code--out"><figcaption><span>Вывод</span><span>типы сохранены</span></figcaption><pre>[10, 'Python', True, 3.14]</pre></figure>
-        <p>Это допустимо, но однородный список обычно проще обрабатывать: все температуры или все имена можно передать в <code>sum()</code> или отсортировать, а смешанный — нет.</p>
-        <p>Исключение — записи, где позиции имеют разный смысл: <code>["Иванов", 17, True]</code>. Для таких данных обычно лучше подходят словарь или кортеж.</p>
-
-        <h2 id="s12"><span class="sec">§12</span>Вложенные коллекции</h2>
-        <p>Элементом списка может быть другая коллекция. Так представляют таблицы и составные записи.</p>
-        <figure class="code">
-          <figcaption><span>main.py</span><span>список строк матрицы</span></figcaption>
-<pre>matrix = [
-    [<span class="n">1</span>, <span class="n">2</span>],
-    [<span class="n">3</span>, <span class="n">4</span>]
-]
-
-<span class="f">print</span>(<span class="f">len</span>(matrix))
-<span class="f">print</span>(matrix[<span class="n">1</span>])</pre>
-        </figure>
-        <figure class="code code--out"><figcaption><span>Вывод</span><span>два элемента, второй — список</span></figcaption><pre>2
-[3, 4]</pre></figure>
-        <p>Длина внешнего списка равна <code>2</code>: в нём лежат не четыре числа, а два списка. Запись <code>matrix[1]</code> даёт целую строку таблицы.</p>
-        <p>Чтобы добраться до конкретного числа, к результату применяют индекс ещё раз. Двойные скобки читаются слева направо:</p>
-        <figure class="code">
-          <figcaption><span>Схема</span><span>два шага в одной записи</span></figcaption>
-<pre>matrix[1][0]
-      │  └ ② из полученного списка [3, 4] взять элемент 0 → 3
-      └ ① из matrix взять элемент 1 → [3, 4]</pre>
-        </figure>
-        <figure class="code">
-          <figcaption><span>main.py</span><span>то же самое в два шага</span></figcaption>
-<pre>row = matrix[<span class="n">1</span>]
-<span class="f">print</span>(row[<span class="n">0</span>])
-<span class="f">print</span>(matrix[<span class="n">1</span>][<span class="n">0</span>])</pre>
-        </figure>
-        <figure class="code code--out"><figcaption><span>Вывод</span><span>обе записи равнозначны</span></figcaption><pre>3
-3</pre></figure>
-        <p>Первый индекс выбирает строку, второй — позицию внутри неё. Такой порядок сохраняется и на большей глубине вложенности.</p>
-
-        <h2 id="s13"><span class="sec">§13</span>Строка как последовательность</h2>
-        <p>Строка тоже упорядоченная коллекция — из символов. К ней применимы индексы, отрицательные индексы, <code>len()</code> и перебор циклом.</p>
-        <figure class="code">
-          <figcaption><span>main.py</span><span>строка ведёт себя как список символов</span></figcaption>
-<pre>word = <span class="s">"Python"</span>
-
-<span class="f">print</span>(word[<span class="n">0</span>])
-<span class="f">print</span>(word[-<span class="n">1</span>])
-<span class="f">print</span>(<span class="f">len</span>(word))</pre>
-        </figure>
-        <figure class="code code--out"><figcaption><span>Вывод</span><span>первый символ, последний, длина</span></figcaption><pre>P
-n
-6</pre></figure>
-        <p>Отличие одно, но важное: строка неизменяема. Запись <code>word[0] = "J"</code> вызовет <code>TypeError</code> — вместо изменения создают новую строку.</p>
-
-        <h2 id="s14"><span class="sec">§14</span>Как выбрать коллекцию</h2>
-        <div class="table-scroll">
-          <table>
-            <thead><tr><th>Что нужно</th><th>Подходящий тип</th></tr></thead>
-            <tbody>
-              <tr><td>хранить значения по порядку и менять их</td><td><code>list</code></td></tr>
-              <tr><td>защитить набор от изменений</td><td><code>tuple</code></td></tr>
-              <tr><td>убрать повторы, быстро проверять наличие</td><td><code>set</code></td></tr>
-              <tr><td>находить значение по имени или коду</td><td><code>dict</code></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>При сомнениях начинают со списка: он покрывает большинство учебных задач, а перейти к другому типу можно позже.</p>
-
-        <h2 id="s15"><span class="sec">§15</span>Частые ошибки</h2>
+        <h2 id="s8"><span class="sec">§8</span>Частые ошибки</h2>
         <div class="table-scroll errors-table">
           <table>
             <thead><tr><th>Что написано</th><th>Что произойдёт</th><th>Как правильно</th></tr></thead>
@@ -293,37 +149,25 @@ n
               <tr><td><code>numbers[1]</code> называют первым элементом</td><td>будет взят второй элемент</td><td>помнить, что первый индекс равен <code>0</code></td></tr>
               <tr><td><code>numbers[4]</code> для списка из четырёх элементов</td><td><code>IndexError</code></td><td>использовать индексы от <code>0</code> до <code>3</code></td></tr>
               <tr><td><code>numbers[len(numbers)]</code></td><td><code>IndexError</code>: длина на единицу больше последнего индекса</td><td><code>numbers[len(numbers) - 1]</code> или <code>numbers[-1]</code></td></tr>
-              <tr><td><code>point[0] = 5</code> для кортежа</td><td><code>TypeError</code>: кортеж неизменяем</td><td>создать новый кортеж или выбрать список</td></tr>
-              <tr><td><code>numbers.len()</code></td><td><code>AttributeError</code>: это функция, а не метод</td><td><code>len(numbers)</code></td></tr>
-              <tr><td><code>matrix[1, 0]</code> для вложенного списка</td><td><code>TypeError</code></td><td><code>matrix[1][0]</code></td></tr>
-              <tr><td>ожидать постоянный порядок множества</td><td>вывод может идти не в порядке добавления</td><td>не использовать <code>set</code> для позиционных данных</td></tr>
-              <tr><td><code>{}</code> считают пустым множеством</td><td>создастся пустой словарь</td><td>для пустого множества писать <code>set()</code></td></tr>
             </tbody>
           </table>
         </div>
 
-        <h2 id="s16"><span class="sec">§16</span>Проверьте себя</h2>
+        <h2 id="s9"><span class="sec">§9</span>Проверьте себя</h2>
         <details><summary>Как получить первый элемент списка <code>items</code>?</summary><p><code>items[0]</code>, потому что индексация начинается с нуля.</p></details>
         <details><summary>Как получить последний элемент, не зная длины?</summary><p><code>items[-1]</code>. Отрицательные индексы отсчитывают позиции с конца.</p></details>
-        <details><summary>Чему равна <code>len(matrix)</code> для <code>[[1, 2], [3, 4]]</code>?</summary><p><code>2</code>: во внешнем списке два элемента, и каждый из них — список.</p></details>
-        <details><summary>Что означает запись <code>matrix[1][0]</code>?</summary><p>Сначала из <code>matrix</code> берётся элемент с индексом <code>1</code>, а затем из полученного списка — элемент с индексом <code>0</code>.</p></details>
-        <details><summary>Какая коллекция хранит только уникальные элементы?</summary><p>Множество <code>set</code>.</p></details>
-        <details><summary>Можно ли заменить элемент кортежа по индексу?</summary><p>Нет. Кортеж неизменяем; для другого содержимого нужно создать новый кортеж.</p></details>
+        <details><summary>Чему равна <code>len(items)</code>, если <code>items = [10, 20, 30]</code>?</summary><p><code>3</code>: в списке три элемента.</p></details>
+        <details><summary>Как заменить второй элемент списка на 50?</summary><p><code>items[1] = 50</code>: второй элемент имеет индекс 1.</p></details>
 
-        <h2 id="s17"><span class="sec">§17</span>Шпаргалка</h2>
+        <h2 id="s10"><span class="sec">§10</span>Шпаргалка</h2>
         <div class="cheat">
           <div><b>Список</b><code>[1, 2, 3]</code></div>
-          <div><b>Кортеж</b><code>(1, 2, 3)</code></div>
-          <div><b>Множество</b><code>{1, 2, 3}</code></div>
-          <div><b>Словарь</b><code>{"key": "value"}</code></div>
           <div><b>Первый и последний</b><code>items[0]</code><code>items[-1]</code></div>
           <div><b>Количество</b><code>len(items)</code></div>
-          <div><b>Вложенный элемент</b><code>matrix[1][0]</code></div>
-          <div><b>Перебор</b><code>for item in items:</code></div>
         </div>
 
         <h3>Итог главы</h3>
-        <p>Коллекции хранят группы данных под одним именем и потому позволяют обрабатывать любое количество значений одним циклом. Список изменяем и поддерживает доступ по позиции, кортеж неизменяем, множество хранит уникальные элементы, а словарь связывает ключи со значениями. Индексы начинаются с нуля, отрицательные отсчитывают с конца, а <code>len()</code> даёт количество элементов.</p>
+        <p>Список хранит несколько значений под одним именем. Индексы начинаются с нуля, отрицательные отсчитывают с конца, <code>len()</code> даёт количество элементов, а значение по индексу можно заменить.</p>
         <div class="pager"><a href="../15-ternarnyy-operator/index.html">← 2.6 Тернарный оператор</a><a href="../../index.html">К содержанию справочника</a><a href="../20-while/index.html">3.2 Цикл while →</a><a href="../../zadachnik/3-1/index.html">Задачи к главе 3.1</a></div>
         <div class="colophon">
           <span>Глава 3.1 · Коллекции в Python · Справочник по Python</span>

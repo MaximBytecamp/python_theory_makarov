@@ -154,12 +154,9 @@ x, y = <span class="n">0</span>, <span class="n">0</span>
 
 <span class="c"># два ввода подряд</span>
 width = <span class="f">int</span>(<span class="f">input</span>(<span class="s">"Ширина: "</span>))
-height = <span class="f">int</span>(<span class="f">input</span>(<span class="s">"Высота: "</span>))
-
-<span class="c"># разбор строки на части</span>
-day, month, year = <span class="s">"04.09.2026"</span>.split(<span class="s">"."</span>)</pre>
+height = <span class="f">int</span>(<span class="f">input</span>(<span class="s">"Высота: "</span>))</pre>
         </figure>
-        <p>Последняя строка забегает вперёд — метод <code>split()</code> разбирается в главе о строках, — но показывает главное направление, ради которого приём и существует: получить несколько значений разом и сразу дать им имена. Так же будут возвращать результат функции в модуле 4.</p>
+        <p>Связанные начальные значения удобно задать вместе. Ввод ширины и высоты, напротив, оставлен отдельными строками: так у каждого числа есть своя подсказка.</p>
         <div class="margin-note margin-note--warn">
           <b>Читаемость важнее краткости</b>
           <p>Запись <code>a, b, c, d, e = 1, 0, "нет", 3.14, ""</code> технически безупречна, но, чтобы понять, какое значение чьё, читателю придётся считать позиции. Правило простое: объединяйте в одну строку то, что и мыслится вместе. Пара координат — да; пять разнородных настроек — пять строк.</p>
@@ -197,8 +194,8 @@ day, month, year = <span class="s">"04.09.2026"</span>.split(<span class="s">"."
           <p>Программа остановится с <code>ValueError: not enough values to unpack (expected 3, got 2)</code>. Имён три, значений два — интерпретатор не станет придумывать третье.</p>
         </details>
         <details>
-          <summary>Задача для практики: пользователь вводит два числа. Выведите их в порядке возрастания, не используя условий.</summary>
-          <p>Условий мы ещё не проходили, но задача решается тем, что уже есть: <code>a, b = min(a, b), max(a, b)</code>. Встроенные функции <code>min()</code> и <code>max()</code> вернут меньшее и большее, а множественное присваивание разложит их по именам за один шаг. Дальше достаточно <code>print(a, b)</code>.</p>
+          <summary>Как обменять значения <code>width</code> и <code>height</code> одной строкой?</summary>
+          <p><code>width, height = height, width</code>. Сначала вычисляются оба значения справа, затем они присваиваются именам слева.</p>
         </details>
 
         <h2 id="s9"><span class="sec">§9</span>Шпаргалка</h2>
@@ -225,10 +222,6 @@ day, month, year = <span class="s">"04.09.2026"</span>.split(<span class="s">"."
             <b>Количество совпадает</b>
             <code>a, b = 1, 2      ✓</code>
             <code>a, b = 1, 2, 3   ✗ ValueError</code>
-          </div>
-          <div>
-            <b>Разложить на части</b>
-            <code>d, m, y = date.split(".")</code>
           </div>
         </div>
 

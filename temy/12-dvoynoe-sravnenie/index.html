@@ -59,39 +59,7 @@
 a &lt;= x and x &lt;= b</pre>
         </figure>
         <p>Python проверяет оба сравнения. Результат будет <code>True</code>, только если значение проходит левую и правую границу.</p>
-        <p>Записи различаются одним: в цепочке среднее выражение вычисляется один раз, в развёрнутой записи оно встречается дважды и вычисляется дважды.</p>
-        <figure class="code">
-          <figcaption><span>main.py</span><span>считаем, сколько раз сработала функция</span></figcaption>
-<pre>calls = []
-
-<span class="k">def</span> <span class="f">value</span>():
-    calls.append(<span class="n">1</span>)
-    <span class="k">return</span> <span class="n">5</span>
-
-<span class="f">print</span>(<span class="n">1</span> &lt; <span class="f">value</span>() &lt; <span class="n">10</span>)
-<span class="f">print</span>(<span class="f">len</span>(calls))</pre>
-        </figure>
-        <figure class="code code--out"><figcaption><span>Вывод</span><span>функция вызвана однократно</span></figcaption><pre>True
-1</pre></figure>
-        <figure class="code">
-          <figcaption><span>main.py</span><span>то же условие через and</span></figcaption>
-<pre>calls.clear()
-
-<span class="f">print</span>(<span class="n">1</span> &lt; <span class="f">value</span>() <span class="k">and</span> <span class="f">value</span>() &lt; <span class="n">10</span>)
-<span class="f">print</span>(<span class="f">len</span>(calls))</pre>
-        </figure>
-        <figure class="code code--out"><figcaption><span>Вывод</span><span>функция вызвана дважды</span></figcaption><pre>True
-2</pre></figure>
-        <p>Когда в середине стоит переменная, результат одинаковый. Разница заметна, если в середине вызов функции: в цепочке функция вызывается один раз, в развёрнутой записи — два.</p>
-        <p>Цепочка, как и <code>and</code>, прекращает проверку на первом ложном сравнении: если левое сравнение ложно, правое не вычисляется.</p>
-        <figure class="code">
-          <figcaption><span>main.py</span><span>правая часть не выполнится</span></figcaption>
-<pre><span class="k">def</span> <span class="f">boom</span>():
-    <span class="k">raise</span> <span class="f">RuntimeError</span>(<span class="s">"сюда не дойдёт"</span>)
-
-<span class="f">print</span>(<span class="n">10</span> &lt; <span class="n">5</span> &lt; <span class="f">boom</span>())</pre>
-        </figure>
-        <figure class="code code--out"><figcaption><span>Вывод</span><span>функция boom() не вызвана</span></figcaption><pre>False</pre></figure>
+        <p>Например, при <code>x = 2</code> оба сравнения в записи <code>1 &lt;= x &lt;= 3</code> верны: 2 не меньше 1 и не больше 3. При <code>x = 4</code> второе сравнение ложно, поэтому результат всей цепочки — <code>False</code>.</p>
 
         <h2 id="s2"><span class="sec">§2</span>Включённые границы</h2>
         <p>Знаки <code>&lt;=</code> и <code>&gt;=</code> включают крайние значения в диапазон.</p>
