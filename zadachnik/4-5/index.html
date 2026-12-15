@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F2F1E9">
+  <title>Задачи 4.5 · Множества · Задачник по Python</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,600;0,7..72,700;1,7..72,400&family=Pixelify+Sans:wght@500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../zadachnik/zadachnik.css">
+</head>
+<body>
+  <div class="book">
+    <div class="book__body">
+      <div class="spine"><span>Задачник · модуль 4 · Словари, множества и кортежи</span></div>
+      <main class="leaf">
+
+<div class="running">
+<p class="eyebrow"><a href="../../index.html" style="text-decoration:none;color:inherit">Справочник по Python</a> · <a href="../index.html" style="text-decoration:none;color:inherit">задачник</a> · модуль 4</p>
+<p class="running__folio">Задачи 4.5</p></div>
+<header class="chapter-head">
+<span class="chapter-num">4.5</span>
+<h1>Задачи к главе<br>«Множества»</h1>
+<p class="lead">Десять проходов через турникет могут принадлежать одному человеку. Множество отвечает на вопрос, сколько было разных пропусков. Для восстановления порядка понадобится исходная последовательность.</p></header>
+<dl class="passport">
+<div><dt>Глава справочника</dt><dd><a href="../../temy/49-mnozhestva/index.html">4.5 Множества</a></dd></div>
+<div><dt>Можно использовать</dt><dd>главы 1.1–4.5</dd></div>
+<div><dt>Разборов</dt><dd>3 с решением</dd></div>
+<div><dt>Практика</dt><dd>15 задач без решения</dd></div>
+</dl>
+<section class="allowed">
+<b>Уже изучено — этим и решаем</b>
+<div class="chips"><a class="chip" href="../../temy/01-peremennye/index.html"><i>1.1</i>Переменные в программировании</a><a class="chip" href="../../temy/02-tipy-dannyh/index.html"><i>1.2</i>Типы данных в Python</a><a class="chip" href="../../temy/03-print/index.html"><i>1.3</i>Функция <code>print()</code>: вывод данных</a><a class="chip" href="../../temy/04-print-sep-end/index.html"><i>1.4</i>Параметры <code>print()</code>: sep и end</a><a class="chip" href="../../temy/05-input/index.html"><i>1.5</i>Функция <code>input()</code>: ввод данных</a><a class="chip" href="../../temy/06-mnozhestvennoe-prisvaivanie/index.html"><i>1.6</i>Множественное присваивание</a><a class="chip" href="../../temy/07-operatory/index.html"><i>1.7</i>Операторы в Python</a><a class="chip" href="../../temy/08-operacii-deleniya/index.html"><i>1.8</i>Операции деления: /, // и %</a><a class="chip" href="../../temy/09-round-i-format/index.html"><i>1.9</i><code>round()</code> и формат <code>.2f</code></a><a class="chip" href="../../temy/10-logicheskiy-tip/index.html"><i>2.1</i>Логический тип: and, or, not</a><a class="chip" href="../../temy/11-sostavnye-usloviya/index.html"><i>2.2</i>Составление условий без ветвления</a><a class="chip" href="../../temy/12-dvoynoe-sravnenie/index.html"><i>2.3</i>Двойное сравнение и диапазоны</a><a class="chip" href="../../temy/13-if-elif-else/index.html"><i>2.4</i>Операторы ветвления: if, elif, else</a><a class="chip" href="../../temy/14-vlozhennye-usloviya/index.html"><i>2.5</i>Вложенные условия</a><a class="chip" href="../../temy/15-ternarnyy-operator/index.html"><i>2.6</i>Тернарный условный оператор</a><a class="chip" href="../../temy/24-kollekcii/index.html"><i>3.1</i>Коллекции в Python</a><a class="chip" href="../../temy/20-while/index.html"><i>3.2</i>Цикл <code>while</code></a><a class="chip" href="../../temy/21-for-in/index.html"><i>3.3</i>Цикл <code>for in</code></a><a class="chip" href="../../temy/22-range/index.html"><i>3.4</i>Функция <code>range()</code></a><a class="chip" href="../../temy/23-praktika-for/index.html"><i>3.5</i>Практика <code>for in</code></a><a class="chip" href="../../temy/28-indeksy-spiska/index.html"><i>3.6</i>Перебор списка по индексам</a><a class="chip" href="../../temy/29-vlozhennye-cikly/index.html"><i>3.7</i>Вложенные циклы</a><a class="chip" href="../../temy/31-srezy/index.html"><i>3.8</i>Срезы</a><a class="chip" href="../../temy/54-imenovannye-srezy/index.html"><i>3.9</i>Объект <code>slice</code></a><a class="chip" href="../../temy/25-metody-spiskov-1/index.html"><i>3.10</i>Методы списков: часть 1</a><a class="chip" href="../../temy/26-metody-spiskov-2/index.html"><i>3.11</i>Методы списков: часть 2</a><a class="chip" href="../../temy/27-metody-spiskov-3/index.html"><i>3.12</i>Методы списков: часть 3</a><a class="chip" href="../../temy/39-dvumernye-spiski/index.html"><i>3.13</i>Двумерные списки</a><a class="chip" href="../../temy/30-funkcii-kollekciy/index.html"><i>3.14</i>Функции для коллекций</a><a class="chip" href="../../temy/32-sum/index.html"><i>3.15</i>Функция <code>sum()</code></a><a class="chip" href="../../temy/37-truthy-falsy/index.html"><i>3.16</i>Truthy и Falsy</a><a class="chip" href="../../temy/38-logicheskie-znacheniya-i-none/index.html"><i>3.17</i><code>and</code>, <code>or</code> и <code>None</code></a><a class="chip" href="../../temy/45-kortezhi/index.html"><i>4.1</i>Кортежи</a><a class="chip" href="../../temy/46-slovari/index.html"><i>4.2</i>Словари</a><a class="chip" href="../../temy/47-metody-slovarey-1/index.html"><i>4.3</i>Методы словарей: часть 1</a><a class="chip" href="../../temy/48-metody-slovarey-2/index.html"><i>4.4</i>Методы словарей: часть 2</a><a class="chip chip--now" href="../../temy/49-mnozhestva/index.html"><i>4.5</i>Множества</a></div>
+<p>Каждый символ строки обозначает отдельный код. Регистр важен. Для вывода по возрастанию используйте <code>sorted()</code>. Само множество может печататься в разном порядке. Каждое значение вводите с новой строки.</p></section>
+<nav class="contents"><b>На этой странице</b><ol><li><a href="#r1">Разбор 1. Краски для мозаики</a></li><li><a href="#r2">Разбор 2. Повторные визиты</a></li><li><a href="#r3">Разбор 3. Порядок финиша</a></li><li><a href="#p1">Задача 4.5.1. Разные сигналы</a></li><li><a href="#p2">Задача 4.5.2. Буквы вывески</a></li><li><a href="#p3">Задача 4.5.3. Есть ли билет</a></li><li><a href="#p4">Задача 4.5.4. Без повторов</a></li><li><a href="#p5">Задача 4.5.5. Лишние наклейки</a></li><li><a href="#p6">Задача 4.5.6. Одинаковый состав</a></li><li><a href="#p7">Задача 4.5.7. Один цвет</a></li><li><a href="#p8">Задача 4.5.8. Очередь на вход</a></li><li><a href="#p9">Задача 4.5.9. Второй проход</a></li><li><a href="#p10">Задача 4.5.10. Личные пропуска</a></li><li><a href="#p11">Задача 4.5.11. Разные цифры</a></li><li><a href="#p12">Задача 4.5.12. Соседние станции</a></li><li><a href="#p13">Задача 4.5.13. Коды в нескольких копиях</a></li><li><a href="#p14">Задача 4.5.14. Короткий пропуск</a></li><li><a href="#p15">Задача 4.5.15. Участок без повторов</a></li><li><a href="#check">Как проверить своё решение</a></li></ol></nav>
+<h2 id="solved"><span class="sec">§1</span>Разборы: как решать и оформлять</h2>
+<article class="task task--solved" id="r1">
+<header class="task__head"><span class="task__num">Разбор 1</span><h3 class="task__title">Краски для мозаики</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Вводится строка цветов плиток. Выведите список нужных цветов по алфавиту без повторов.</p>
+<h4>Как рассуждаем</h4><ol class="steps"><li>Каждый символ обозначает цвет одной плитки.</li><li>Передаём строку в <code>set()</code>, оставляя по одному экземпляру.</li><li>Сортировка даёт воспроизводимый порядок цветов.</li></ol>
+<figure class="code"><figcaption><span>main.py</span><span>решение</span></figcaption><pre>tiles = <span class="f">input</span>()
+
+colors = <span class="f">set</span>(tiles)
+<span class="f">print</span>(<span class="f">sorted</span>(colors))</pre></figure>
+<figure class="code code--out"><figcaption><span>Вывод в терминал</span><span>синим — то, что ввёл пользователь</span></figcaption><pre><span class="typed">RBBG</span>
+[&#x27;B&#x27;, &#x27;G&#x27;, &#x27;R&#x27;]</pre></figure>
+<h4>Проверка на других данных</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">G</pre></div><div><b>Вывод</b><pre>[&#x27;G&#x27;]</pre></div></div></div><div class="margin-note margin-note--warn"><b>Порядок вывода</b><p>У множества нет первого элемента по индексу. У списка после сортировки он есть, если список непустой.</p></div>
+</div></article>
+<article class="task task--solved" id="r2">
+<header class="task__head"><span class="task__num">Разбор 2</span><h3 class="task__title">Повторные визиты</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводятся количество посещений и имена по одному на строке. Выведите число визитов сверх первого у каждого гостя в сумме.</p>
+<h4>Как рассуждаем</h4><ol class="steps"><li>Список хранит все визиты, включая повторные.</li><li>После преобразования в множество каждый гость представлен один раз.</li><li>Разность длин показывает, сколько визитов были повторными.</li></ol>
+<figure class="code"><figcaption><span>main.py</span><span>решение</span></figcaption><pre>count = <span class="f">int</span>(<span class="f">input</span>())
+visits = []
+<span class="k">for</span> _ <span class="k">in</span> <span class="f">range</span>(count):
+    visits.append(<span class="f">input</span>())
+
+guests = <span class="f">set</span>(visits)
+<span class="f">print</span>(<span class="f">len</span>(visits) - <span class="f">len</span>(guests))</pre></figure>
+<figure class="code code--out"><figcaption><span>Вывод в терминал</span><span>синим — то, что ввёл пользователь</span></figcaption><pre><span class="typed">4</span>
+<span class="typed">Ян</span>
+<span class="typed">Ия</span>
+<span class="typed">Ян</span>
+<span class="typed">Ян</span>
+2</pre></figure>
+<h4>Проверка на других данных</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">0</pre></div><div><b>Вывод</b><pre>0</pre></div></div></div><div class="margin-note margin-note--warn"><b>Три визита одного гостя</b><p>Первый визит знакомит нас с гостем, ещё два считаются повторными.</p></div>
+</div></article>
+<article class="task task--solved" id="r3">
+<header class="task__head"><span class="task__num">Разбор 3</span><h3 class="task__title">Порядок финиша</h3><span class="level level--3" title="Сложность: повышенная"><i>★★★</i>повышенная</span></header>
+<div class="task__body"><p class="task__text">Вводится строка однобуквенных кодов с датчика. Выведите список участников по первому пересечению финиша и число разных участников на следующей строке.</p>
+<h4>Как рассуждаем</h4><ol class="steps"><li>Датчик мог сработать несколько раз подряд.</li><li>Ключи словаря сохраняют первое появление каждого кода. По ним строим список финиша.</li><li>Множество исходных кодов позволяет независимо проверить число участников.</li></ol>
+<figure class="code"><figcaption><span>main.py</span><span>решение</span></figcaption><pre>signals = <span class="f">input</span>()
+
+finish = <span class="f">list</span>(<span class="f">dict</span>.fromkeys(signals))
+count = <span class="f">len</span>(<span class="f">set</span>(signals))
+<span class="f">print</span>(finish)
+<span class="f">print</span>(count)</pre></figure>
+<figure class="code code--out"><figcaption><span>Вывод в терминал</span><span>синим — то, что ввёл пользователь</span></figcaption><pre><span class="typed">CABAC</span>
+[&#x27;C&#x27;, &#x27;A&#x27;, &#x27;B&#x27;]
+3</pre></figure>
+<h4>Проверка на других данных</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">ZZ</pre></div><div><b>Вывод</b><pre>[&#x27;Z&#x27;]
+1</pre></div></div></div><div class="margin-note margin-note--warn"><b>Где исчезает порядок</b><p>Если сначала сделать множество, восстановить из него порядок финиша уже нельзя.</p></div>
+</div></article>
+<h2 id="practice"><span class="sec">§2</span>Задачи для самостоятельной работы</h2>
+<p>Решений здесь нет — только условие и примеры, на которых решение нужно проверить. Сложность отмечена звёздами: <b>★☆☆</b> — прямое применение главы, <b>★★☆</b> — нужно собрать несколько шагов, <b>★★★</b> — есть подвох или требуется догадка.</p>
+<article class="task" id="p1">
+<header class="task__head"><span class="task__num">Задача 4.5.1</span><h3 class="task__title">Разные сигналы</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Вводится строка. Выведите число разных сигналов.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">ABBA</pre></div><div><b>Вывод</b><pre>2</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">AAAA</pre></div><div><b>Вывод</b><pre>1</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Передайте строку в <code>set()</code>.</p></details>
+</div></article>
+<article class="task" id="p2">
+<header class="task__head"><span class="task__num">Задача 4.5.2</span><h3 class="task__title">Буквы вывески</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Вводится слово. Выведите отсортированный список разных букв.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">мама</pre></div><div><b>Вывод</b><pre>[&#x27;а&#x27;, &#x27;м&#x27;]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">дом</pre></div><div><b>Вывод</b><pre>[&#x27;д&#x27;, &#x27;м&#x27;, &#x27;о&#x27;]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Сначала уберите повторы.</p></details>
+</div></article>
+<article class="task" id="p3">
+<header class="task__head"><span class="task__num">Задача 4.5.3</span><h3 class="task__title">Есть ли билет</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Вводятся строка билетов и один код. Выведите <code>True</code>, если код есть среди билетов, иначе <code>False.</code></p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">ABBA
+B</pre></div><div><b>Вывод</b><pre>True</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">ABC
+D</pre></div><div><b>Вывод</b><pre>False</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Проверьте принадлежность множеству.</p></details>
+</div></article>
+<article class="task" id="p4">
+<header class="task__head"><span class="task__num">Задача 4.5.4</span><h3 class="task__title">Без повторов</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Вводится строка. Выведите <code>True</code>, если все коды разные, иначе <code>False.</code></p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">ABC</pre></div><div><b>Вывод</b><pre>True</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">ABA</pre></div><div><b>Вывод</b><pre>False</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Сравните две длины.</p></details>
+</div></article>
+<article class="task" id="p5">
+<header class="task__head"><span class="task__num">Задача 4.5.5</span><h3 class="task__title">Лишние наклейки</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Вводится строка. В альбом вклеивают по одной наклейке каждого вида. Сколько наклеек останется вне альбома?</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">AAAAB</pre></div><div><b>Вывод</b><pre>3</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">ABCD</pre></div><div><b>Вывод</b><pre>0</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Вычтите число занятых мест в альбоме из числа наклеек.</p></details>
+</div></article>
+<article class="task" id="p6">
+<header class="task__head"><span class="task__num">Задача 4.5.6</span><h3 class="task__title">Одинаковый состав</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводятся две строки. Выведите результат сравнения их множеств на равенство.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">ABA
+BA</pre></div><div><b>Вывод</b><pre>True</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">AB
+AC</pre></div><div><b>Вывод</b><pre>False</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Частота и порядок не важны.</p></details>
+</div></article>
+<article class="task" id="p7">
+<header class="task__head"><span class="task__num">Задача 4.5.7</span><h3 class="task__title">Один цвет</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводится непустая строка. Выведите <code>True</code>, если использован ровно один цвет, иначе <code>False.</code></p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">RRR</pre></div><div><b>Вывод</b><pre>True</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">RG</pre></div><div><b>Вывод</b><pre>False</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Посчитайте разные цвета.</p></details>
+</div></article>
+<article class="task" id="p8">
+<header class="task__head"><span class="task__num">Задача 4.5.8</span><h3 class="task__title">Очередь на вход</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводится строка. Выведите список кодов без повторов в порядке первого появления.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">BACA</pre></div><div><b>Вывод</b><pre>[&#x27;B&#x27;, &#x27;A&#x27;, &#x27;C&#x27;]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">ZZ</pre></div><div><b>Вывод</b><pre>[&#x27;Z&#x27;]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>В главе есть способ через ключи словаря.</p></details>
+</div></article>
+<article class="task" id="p9">
+<header class="task__head"><span class="task__num">Задача 4.5.9</span><h3 class="task__title">Второй проход</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводится строка. Выведите первый код, который встретился повторно при чтении слева направо, либо знак −.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">ABBA</pre></div><div><b>Вывод</b><pre>B</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">ABC</pre></div><div><b>Вывод</b><pre>−</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Для каждого индекса проверьте префикс перед ним.</p></details>
+</div></article>
+<article class="task" id="p10">
+<header class="task__head"><span class="task__num">Задача 4.5.10</span><h3 class="task__title">Личные пропуска</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводятся строки сотрудников и посетителей. Сколько проходов посетителей сделано по кодам сотрудников? Учитывайте повторные проходы.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">AB
+BCB</pre></div><div><b>Вывод</b><pre>2</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">AA
+BC</pre></div><div><b>Вывод</b><pre>0</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>В множество превратите только первую строку.</p></details>
+</div></article>
+<article class="task" id="p11">
+<header class="task__head"><span class="task__num">Задача 4.5.11</span><h3 class="task__title">Разные цифры</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводится строка из цифр. Выведите сумму различных цифр.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">1002</pre></div><div><b>Вывод</b><pre>3</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">777</pre></div><div><b>Вывод</b><pre>7</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Преобразуйте каждый уникальный символ в число.</p></details>
+</div></article>
+<article class="task" id="p12">
+<header class="task__head"><span class="task__num">Задача 4.5.12</span><h3 class="task__title">Соседние станции</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводится маршрут. Выведите количество разных направленных переходов между соседними станциями.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">ABAB</pre></div><div><b>Вывод</b><pre>2</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">A</pre></div><div><b>Вывод</b><pre>0</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Соберите список пар и преобразуйте его в множество.</p></details>
+</div></article>
+<article class="task" id="p13">
+<header class="task__head"><span class="task__num">Задача 4.5.13</span><h3 class="task__title">Коды в нескольких копиях</h3><span class="level level--3" title="Сложность: повышенная"><i>★★★</i>повышенная</span></header>
+<div class="task__body"><p class="task__text">Вводится строка. Выведите отсортированный список кодов, встречающихся хотя бы дважды.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">BCCBAB</pre></div><div><b>Вывод</b><pre>[&#x27;B&#x27;, &#x27;C&#x27;]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">ABC</pre></div><div><b>Вывод</b><pre>[]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Посчитайте вхождения в исходном списке символов.</p></details>
+</div></article>
+<article class="task" id="p14">
+<header class="task__head"><span class="task__num">Задача 4.5.14</span><h3 class="task__title">Короткий пропуск</h3><span class="level level--3" title="Сложность: повышенная"><i>★★★</i>повышенная</span></header>
+<div class="task__body"><p class="task__text">Вводится строка. Выведите длину самого короткого начала строки, содержащего все её разные коды.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">AABCA</pre></div><div><b>Вывод</b><pre>4</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">ZZZ</pre></div><div><b>Вывод</b><pre>1</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Сравнивайте множество префикса со всем набором.</p></details>
+</div></article>
+<article class="task" id="p15">
+<header class="task__head"><span class="task__num">Задача 4.5.15</span><h3 class="task__title">Участок без повторов</h3><span class="level level--3" title="Сложность: повышенная"><i>★★★</i>повышенная</span></header>
+<div class="task__body"><p class="task__text">Вводится строка длиной до 50. Выведите длину самого длинного непрерывного участка без повторов.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">ABCADE</pre></div><div><b>Вывод</b><pre>5</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">AAAA</pre></div><div><b>Вывод</b><pre>1</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Проверьте срезы двумя циклами. Для подходящего среза обе длины совпадут.</p></details>
+</div></article>
+<h2 id="check"><span class="sec">§3</span>Как проверить своё решение</h2>
+<ol class="steps"><li>Запустите программу и введите значения из колонки «Ввод» — каждое значение отдельной строкой, после каждого <kbd>Enter</kbd>.</li><li>Сравните то, что напечатала программа, с колонкой «Вывод» — символ в символ: пробелы, двоеточия, количество знаков после точки.</li><li>Подсказки <code>input()</code> в примерах не показаны: текст подсказки у каждого свой, проверяется только результат.</li><li>Прогоните все примеры, а не только первый: второй обычно ловит ошибку, которую первый пропускает.</li></ol>
+<div class="margin-note"><b>Оформление, которое проверяют</b><p>Имена переменных называют смысл: <code>total_cost</code>, а не <code>x</code>. Данные — вверху, расчёт — отдельными строками, вывод — в конце. Одно и то же выражение не повторяется: результат сохраняется в переменную и дальше используется по имени.</p></div>
+<div class="pager"><a href="../4-4/index.html">← Задачи 4.4</a><a href="../../temy/49-mnozhestva/index.html">Глава 4.5 в справочнике</a><a href="../index.html">К оглавлению задачника</a><a href="../4-6/index.html">Задачи 4.6 →</a></div>
+        <div class="colophon">
+          <span>Задачи к главе 4.5 · Множества · Задачник по Python</span>
+          <span class="author-line">Автор: Макаров Максим Николаевич</span>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

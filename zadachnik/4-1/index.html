@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F2F1E9">
+  <title>Задачи 4.1 · Кортежи · Задачник по Python</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,600;0,7..72,700;1,7..72,400&family=Pixelify+Sans:wght@500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../zadachnik/zadachnik.css">
+</head>
+<body>
+  <div class="book">
+    <div class="book__body">
+      <div class="spine"><span>Задачник · модуль 4 · Словари, множества и кортежи</span></div>
+      <main class="leaf">
+
+<div class="running">
+<p class="eyebrow"><a href="../../index.html" style="text-decoration:none;color:inherit">Справочник по Python</a> · <a href="../index.html" style="text-decoration:none;color:inherit">задачник</a> · модуль 4</p>
+<p class="running__folio">Задачи 4.1</p></div>
+<header class="chapter-head">
+<span class="chapter-num">4.1</span>
+<h1>Задачи к главе<br>«Кортежи»</h1>
+<p class="lead">Кортеж хранит значения в заданном порядке. В паре координат можно поменять местами оси, собрав новую пару. Исходная точка при этом останется на месте.</p></header>
+<dl class="passport">
+<div><dt>Глава справочника</dt><dd><a href="../../temy/45-kortezhi/index.html">4.1 Кортежи</a></dd></div>
+<div><dt>Можно использовать</dt><dd>главы 1.1–4.1</dd></div>
+<div><dt>Разборов</dt><dd>3 с решением</dd></div>
+<div><dt>Практика</dt><dd>15 задач без решения</dd></div>
+</dl>
+<section class="allowed">
+<b>Уже изучено — этим и решаем</b>
+<div class="chips"><a class="chip" href="../../temy/01-peremennye/index.html"><i>1.1</i>Переменные в программировании</a><a class="chip" href="../../temy/02-tipy-dannyh/index.html"><i>1.2</i>Типы данных в Python</a><a class="chip" href="../../temy/03-print/index.html"><i>1.3</i>Функция <code>print()</code>: вывод данных</a><a class="chip" href="../../temy/04-print-sep-end/index.html"><i>1.4</i>Параметры <code>print()</code>: sep и end</a><a class="chip" href="../../temy/05-input/index.html"><i>1.5</i>Функция <code>input()</code>: ввод данных</a><a class="chip" href="../../temy/06-mnozhestvennoe-prisvaivanie/index.html"><i>1.6</i>Множественное присваивание</a><a class="chip" href="../../temy/07-operatory/index.html"><i>1.7</i>Операторы в Python</a><a class="chip" href="../../temy/08-operacii-deleniya/index.html"><i>1.8</i>Операции деления: /, // и %</a><a class="chip" href="../../temy/09-round-i-format/index.html"><i>1.9</i><code>round()</code> и формат <code>.2f</code></a><a class="chip" href="../../temy/10-logicheskiy-tip/index.html"><i>2.1</i>Логический тип: and, or, not</a><a class="chip" href="../../temy/11-sostavnye-usloviya/index.html"><i>2.2</i>Составление условий без ветвления</a><a class="chip" href="../../temy/12-dvoynoe-sravnenie/index.html"><i>2.3</i>Двойное сравнение и диапазоны</a><a class="chip" href="../../temy/13-if-elif-else/index.html"><i>2.4</i>Операторы ветвления: if, elif, else</a><a class="chip" href="../../temy/14-vlozhennye-usloviya/index.html"><i>2.5</i>Вложенные условия</a><a class="chip" href="../../temy/15-ternarnyy-operator/index.html"><i>2.6</i>Тернарный условный оператор</a><a class="chip" href="../../temy/24-kollekcii/index.html"><i>3.1</i>Коллекции в Python</a><a class="chip" href="../../temy/20-while/index.html"><i>3.2</i>Цикл <code>while</code></a><a class="chip" href="../../temy/21-for-in/index.html"><i>3.3</i>Цикл <code>for in</code></a><a class="chip" href="../../temy/22-range/index.html"><i>3.4</i>Функция <code>range()</code></a><a class="chip" href="../../temy/23-praktika-for/index.html"><i>3.5</i>Практика <code>for in</code></a><a class="chip" href="../../temy/28-indeksy-spiska/index.html"><i>3.6</i>Перебор списка по индексам</a><a class="chip" href="../../temy/29-vlozhennye-cikly/index.html"><i>3.7</i>Вложенные циклы</a><a class="chip" href="../../temy/31-srezy/index.html"><i>3.8</i>Срезы</a><a class="chip" href="../../temy/54-imenovannye-srezy/index.html"><i>3.9</i>Объект <code>slice</code></a><a class="chip" href="../../temy/25-metody-spiskov-1/index.html"><i>3.10</i>Методы списков: часть 1</a><a class="chip" href="../../temy/26-metody-spiskov-2/index.html"><i>3.11</i>Методы списков: часть 2</a><a class="chip" href="../../temy/27-metody-spiskov-3/index.html"><i>3.12</i>Методы списков: часть 3</a><a class="chip" href="../../temy/39-dvumernye-spiski/index.html"><i>3.13</i>Двумерные списки</a><a class="chip" href="../../temy/30-funkcii-kollekciy/index.html"><i>3.14</i>Функции для коллекций</a><a class="chip" href="../../temy/32-sum/index.html"><i>3.15</i>Функция <code>sum()</code></a><a class="chip" href="../../temy/37-truthy-falsy/index.html"><i>3.16</i>Truthy и Falsy</a><a class="chip" href="../../temy/38-logicheskie-znacheniya-i-none/index.html"><i>3.17</i><code>and</code>, <code>or</code> и <code>None</code></a><a class="chip chip--now" href="../../temy/45-kortezhi/index.html"><i>4.1</i>Кортежи</a></div>
+<p>В этой главе собирайте записи в кортежи. Для серии чисел сначала заполните список в цикле и передайте его в <code>tuple()</code>. Каждое значение вводите с новой строки. Серия чисел начинается с количества, за ним идут сами целые числа.</p></section>
+<nav class="contents"><b>На этой странице</b><ol><li><a href="#r1">Разбор 1. Билет в кино</a></li><li><a href="#r2">Разбор 2. Портретный режим</a></li><li><a href="#r3">Разбор 3. Ближайшая остановка</a></li><li><a href="#p1">Задача 4.1.1. Код отправления</a></li><li><a href="#p2">Задача 4.1.2. Афиша</a></li><li><a href="#p3">Задача 4.1.3. Оси датчика</a></li><li><a href="#p4">Задача 4.1.4. Дни недели</a></li><li><a href="#p5">Задача 4.1.5. Крайние остановки</a></li><li><a href="#p6">Задача 4.1.6. Партия деталей</a></li><li><a href="#p7">Задача 4.1.7. Первый сбой</a></li><li><a href="#p8">Задача 4.1.8. Первая половина</a></li><li><a href="#p9">Задача 4.1.9. Пульс маяка</a></li><li><a href="#p10">Задача 4.1.10. Запасной игрок</a></li><li><a href="#p11">Задача 4.1.11. Сдвиг точки</a></li><li><a href="#p12">Задача 4.1.12. Чётные позиции</a></li><li><a href="#p13">Задача 4.1.13. Круговой маршрут</a></li><li><a href="#p14">Задача 4.1.14. Соседние замеры</a></li><li><a href="#p15">Задача 4.1.15. Пьедестал</a></li><li><a href="#check">Как проверить своё решение</a></li></ol></nav>
+<h2 id="solved"><span class="sec">§1</span>Разборы: как решать и оформлять</h2>
+<article class="task task--solved" id="r1">
+<header class="task__head"><span class="task__num">Разбор 1</span><h3 class="task__title">Билет в кино</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Вводятся ряд и место. Соберите билет в кортеж и выведите его.</p>
+<h4>Как рассуждаем</h4><ol class="steps"><li>Считываем два целых числа. Порядок полей задаёт касса.</li><li>Ряд ставим первым, место вторым. Запятая связывает их в одну запись.</li><li>Печатаем весь билет. Скобки в ответе показывают границы кортежа.</li></ol>
+<figure class="code"><figcaption><span>main.py</span><span>решение</span></figcaption><pre>row = <span class="f">int</span>(<span class="f">input</span>())
+seat = <span class="f">int</span>(<span class="f">input</span>())
+
+ticket = row, seat
+<span class="f">print</span>(ticket)</pre></figure>
+<figure class="code code--out"><figcaption><span>Вывод в терминал</span><span>синим — то, что ввёл пользователь</span></figcaption><pre><span class="typed">2</span>
+<span class="typed">5</span>
+(2, 5)</pre></figure>
+<h4>Проверка на других данных</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">5
+2</pre></div><div><b>Вывод</b><pre>(5, 2)</pre></div></div></div><div class="margin-note margin-note--warn"><b>Порядок полей</b><p>Билеты (2, 5) и (5, 2) ведут к разным креслам.</p></div>
+</div></article>
+<article class="task task--solved" id="r2">
+<header class="task__head"><span class="task__num">Разбор 2</span><h3 class="task__title">Портретный режим</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводятся ширина и высота фотографии. Выведите исходный размер и размер после поворота на 90 градусов по строкам.</p>
+<h4>Как рассуждаем</h4><ol class="steps"><li>Сохраняем размеры одной парой.</li><li>Распаковываем пару, чтобы дать каждой стороне имя.</li><li>В новой паре меняем стороны местами. У квадратного снимка результат совпадёт с оригиналом.</li></ol>
+<figure class="code"><figcaption><span>main.py</span><span>решение</span></figcaption><pre>size = (<span class="f">int</span>(<span class="f">input</span>()), <span class="f">int</span>(<span class="f">input</span>()))
+width, height = size
+
+rotated = (height, width)
+<span class="f">print</span>(size)
+<span class="f">print</span>(rotated)</pre></figure>
+<figure class="code code--out"><figcaption><span>Вывод в терминал</span><span>синим — то, что ввёл пользователь</span></figcaption><pre><span class="typed">800</span>
+<span class="typed">600</span>
+(800, 600)
+(600, 800)</pre></figure>
+<h4>Проверка на других данных</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">50
+50</pre></div><div><b>Вывод</b><pre>(50, 50)
+(50, 50)</pre></div></div></div><div class="margin-note margin-note--warn"><b>Исходный размер</b><p>Присваивание <code>size</code>[0] вызвало бы ошибку. Для поворота собираем новую пару.</p></div>
+</div></article>
+<article class="task task--solved" id="r3">
+<header class="task__head"><span class="task__num">Разбор 3</span><h3 class="task__title">Ближайшая остановка</h3><span class="level level--3" title="Сложность: повышенная"><i>★★★</i>повышенная</span></header>
+<div class="task__body"><p class="task__text">Маршрут задан кортежем (4, 7, 2, 7, 9). Вводятся текущий индекс от 0 до 4 и номер нужной остановки. Выведите её ближайший индекс строго впереди или −1.</p>
+<h4>Как рассуждаем</h4><ol class="steps"><li>Остановка на текущей позиции уже пройдена. Берём хвост со следующего индекса.</li><li>Если номер есть в хвосте, <code>index()</code> найдёт первое совпадение внутри среза.</li><li>Прибавляем начало среза и получаем индекс во всём маршруте.</li></ol>
+<figure class="code"><figcaption><span>main.py</span><span>решение</span></figcaption><pre>route = (<span class="n">4</span>, <span class="n">7</span>, <span class="n">2</span>, <span class="n">7</span>, <span class="n">9</span>)
+current = <span class="f">int</span>(<span class="f">input</span>())
+target = <span class="f">int</span>(<span class="f">input</span>())
+
+start = current + <span class="n">1</span>
+tail = route[start:]
+answer = -<span class="n">1</span>
+<span class="k">if</span> target <span class="k">in</span> tail:
+    answer = start + tail.index(target)
+<span class="f">print</span>(answer)</pre></figure>
+<figure class="code code--out"><figcaption><span>Вывод в терминал</span><span>синим — то, что ввёл пользователь</span></figcaption><pre><span class="typed">1</span>
+<span class="typed">7</span>
+3</pre></figure>
+<h4>Проверка на других данных</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">4
+7</pre></div><div><b>Вывод</b><pre>-1</pre></div></div></div><div class="margin-note margin-note--warn"><b>Две системы отсчёта</b><p>После позиции 1 хвост равен (2, 7, 9). Локальный индекс 1 соответствует позиции 3 маршрута.</p></div>
+</div></article>
+<h2 id="practice"><span class="sec">§2</span>Задачи для самостоятельной работы</h2>
+<p>Решений здесь нет — только условие и примеры, на которых решение нужно проверить. Сложность отмечена звёздами: <b>★☆☆</b> — прямое применение главы, <b>★★☆</b> — нужно собрать несколько шагов, <b>★★★</b> — есть подвох или требуется догадка.</p>
+<article class="task" id="p1">
+<header class="task__head"><span class="task__num">Задача 4.1.1</span><h3 class="task__title">Код отправления</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Вводится целый номер посылки. Выведите кортеж из одного номера.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">17</pre></div><div><b>Вывод</b><pre>(17,)</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">0</pre></div><div><b>Вывод</b><pre>(0,)</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Посмотрите, где стоит запятая в примере.</p></details>
+</div></article>
+<article class="task" id="p2">
+<header class="task__head"><span class="task__num">Задача 4.1.2</span><h3 class="task__title">Афиша</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Вводятся название фильма и год выпуска целым числом. Выведите пару в этом порядке.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">Солярис
+1972</pre></div><div><b>Вывод</b><pre>(&#x27;Солярис&#x27;, 1972)</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">Дюна
+2021</pre></div><div><b>Вывод</b><pre>(&#x27;Дюна&#x27;, 2021)</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Первое поле оставьте строкой.</p></details>
+</div></article>
+<article class="task" id="p3">
+<header class="task__head"><span class="task__num">Задача 4.1.3</span><h3 class="task__title">Оси датчика</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Вводятся две целые координаты. Выведите их кортеж в обратном порядке.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">3
+-2</pre></div><div><b>Вывод</b><pre>(-2, 3)</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">0
+4</pre></div><div><b>Вывод</b><pre>(4, 0)</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Распакуйте точку в два имени.</p></details>
+</div></article>
+<article class="task" id="p4">
+<header class="task__head"><span class="task__num">Задача 4.1.4</span><h3 class="task__title">Дни недели</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Дан кортеж (&#<code>x27</code>;пн&#<code>x27</code>;,&#<code>x27</code>;вт&#<code>x27</code>;,&#<code>x27</code>;ср&#<code>x27</code>;,&#<code>x27</code>;чт&#<code>x27</code>;,&#<code>x27</code>;пт&#<code>x27</code>;,&#<code>x27</code>;сб&#<code>x27</code>;,&#<code>x27</code>;вс&#<code>x27</code>;). Вводится номер дня от 1 до 7. Выведите его обозначение.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">1</pre></div><div><b>Вывод</b><pre>пн</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">7</pre></div><div><b>Вывод</b><pre>вс</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Номер на единицу больше индекса.</p></details>
+</div></article>
+<article class="task" id="p5">
+<header class="task__head"><span class="task__num">Задача 4.1.5</span><h3 class="task__title">Крайние остановки</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Вводятся три названия остановок. Выведите пару из первой и последней.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">Парк
+Лес
+Дом</pre></div><div><b>Вывод</b><pre>(&#x27;Парк&#x27;, &#x27;Дом&#x27;)</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">Центр
+Порт
+Центр</pre></div><div><b>Вывод</b><pre>(&#x27;Центр&#x27;, &#x27;Центр&#x27;)</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>У последнего элемента индекс −1.</p></details>
+</div></article>
+<article class="task" id="p6">
+<header class="task__head"><span class="task__num">Задача 4.1.6</span><h3 class="task__title">Партия деталей</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводится серия чисел и затем искомый размер. Сколько деталей этого размера в партии?</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">4
+8
+7
+8
+8
+8</pre></div><div><b>Вывод</b><pre>3</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">0
+5</pre></div><div><b>Вывод</b><pre>0</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>У кортежа есть метод <code>count()</code>.</p></details>
+</div></article>
+<article class="task" id="p7">
+<header class="task__head"><span class="task__num">Задача 4.1.7</span><h3 class="task__title">Первый сбой</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводится серия кодов. Выведите индекс первого нуля или −1, если его нет.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">3
+2
+0
+0</pre></div><div><b>Вывод</b><pre>1</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">2
+4
+5</pre></div><div><b>Вывод</b><pre>-1</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>До вызова <code>index()</code> проверьте наличие нуля.</p></details>
+</div></article>
+<article class="task" id="p8">
+<header class="task__head"><span class="task__num">Задача 4.1.8</span><h3 class="task__title">Первая половина</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводится серия чисел. Выведите кортеж из первой половины без центрального элемента при нечётной длине.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">5
+1
+2
+3
+4
+5</pre></div><div><b>Вывод</b><pre>(1, 2)</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">2
+7
+8</pre></div><div><b>Вывод</b><pre>(7,)</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Границу среза найдите целочисленным делением.</p></details>
+</div></article>
+<article class="task" id="p9">
+<header class="task__head"><span class="task__num">Задача 4.1.9</span><h3 class="task__title">Пульс маяка</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводятся длительности вспышки и паузы, затем число циклов от 0 до 5. Выведите кортеж всех длительностей.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">2
+5
+2</pre></div><div><b>Вывод</b><pre>(2, 5, 2, 5)</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">1
+4
+0</pre></div><div><b>Вывод</b><pre>()</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Повторяйте пару целиком.</p></details>
+</div></article>
+<article class="task" id="p10">
+<header class="task__head"><span class="task__num">Задача 4.1.10</span><h3 class="task__title">Запасной игрок</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводятся три имени в составе и имя замены. Замените второго игрока и выведите новый кортеж.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">Ян
+Лев
+Ия
+Ася</pre></div><div><b>Вывод</b><pre>(&#x27;Ян&#x27;, &#x27;Ася&#x27;, &#x27;Ия&#x27;)</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">А
+Б
+В
+Б</pre></div><div><b>Вывод</b><pre>(&#x27;А&#x27;, &#x27;Б&#x27;, &#x27;В&#x27;)</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Соедините два среза и одноэлементный кортеж.</p></details>
+</div></article>
+<article class="task" id="p11">
+<header class="task__head"><span class="task__num">Задача 4.1.11</span><h3 class="task__title">Сдвиг точки</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводятся <code>x</code>, <code>y</code>, затем смещения <code>dx</code>, <code>dy.</code> Выведите новую точку и на следующей строке исходную.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">1
+4
+-2
+3</pre></div><div><b>Вывод</b><pre>(-1, 7)
+(1, 4)</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">0
+0
+0
+0</pre></div><div><b>Вывод</b><pre>(0, 0)
+(0, 0)</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Сохраните исходную пару до расчётов.</p></details>
+</div></article>
+<article class="task" id="p12">
+<header class="task__head"><span class="task__num">Задача 4.1.12</span><h3 class="task__title">Чётные позиции</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводится серия чисел. Выведите сумму элементов кортежа с индексами 0, 2, 4 и так далее.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">5
+4
+8
+1
+2
+6</pre></div><div><b>Вывод</b><pre>11</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">0</pre></div><div><b>Вывод</b><pre>0</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Шаг среза задаётся после второго двоеточия.</p></details>
+</div></article>
+<article class="task" id="p13">
+<header class="task__head"><span class="task__num">Задача 4.1.13</span><h3 class="task__title">Круговой маршрут</h3><span class="level level--3" title="Сложность: повышенная"><i>★★★</i>повышенная</span></header>
+<div class="task__body"><p class="task__text">Вводится непустая серия номеров остановок и число шагов вправо <code>k</code> ≥ 0. Выведите кортеж после циклического сдвига.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">4
+1
+2
+3
+4
+5</pre></div><div><b>Вывод</b><pre>(4, 1, 2, 3)</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">3
+4
+5
+6
+3</pre></div><div><b>Вывод</b><pre>(4, 5, 6)</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Полный оборот ничего не меняет. Найдите остаток от деления на длину.</p></details>
+</div></article>
+<article class="task" id="p14">
+<header class="task__head"><span class="task__num">Задача 4.1.14</span><h3 class="task__title">Соседние замеры</h3><span class="level level--3" title="Сложность: повышенная"><i>★★★</i>повышенная</span></header>
+<div class="task__body"><p class="task__text">Вводится серия температур. Выведите список пар соседних замеров в порядке наблюдения.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">4
+3
+3
+-1
+0</pre></div><div><b>Вывод</b><pre>[(3, 3), (3, -1), (-1, 0)]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">1
+7</pre></div><div><b>Вывод</b><pre>[]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Каждая пара начинается на один индекс раньше своего конца.</p></details>
+</div></article>
+<article class="task" id="p15">
+<header class="task__head"><span class="task__num">Задача 4.1.15</span><h3 class="task__title">Пьедестал</h3><span class="level level--3" title="Сложность: повышенная"><i>★★★</i>повышенная</span></header>
+<div class="task__body"><p class="task__text">Вводится серия баллов. Выведите кортеж трёх наибольших различных баллов по убыванию. Если их меньше, выведите все различные.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">6
+7
+8
+7
+5
+8
+4</pre></div><div><b>Вывод</b><pre>(8, 7, 5)</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">2
+0
+0</pre></div><div><b>Вывод</b><pre>(0,)</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Отсортируйте список и пропускайте баллы, которые уже отобрали.</p></details>
+</div></article>
+<h2 id="check"><span class="sec">§3</span>Как проверить своё решение</h2>
+<ol class="steps"><li>Запустите программу и введите значения из колонки «Ввод» — каждое значение отдельной строкой, после каждого <kbd>Enter</kbd>.</li><li>Сравните то, что напечатала программа, с колонкой «Вывод» — символ в символ: пробелы, двоеточия, количество знаков после точки.</li><li>Подсказки <code>input()</code> в примерах не показаны: текст подсказки у каждого свой, проверяется только результат.</li><li>Прогоните все примеры, а не только первый: второй обычно ловит ошибку, которую первый пропускает.</li></ol>
+<div class="margin-note"><b>Оформление, которое проверяют</b><p>Имена переменных называют смысл: <code>total_cost</code>, а не <code>x</code>. Данные — вверху, расчёт — отдельными строками, вывод — в конце. Одно и то же выражение не повторяется: результат сохраняется в переменную и дальше используется по имени.</p></div>
+<div class="pager"><a href="../3-17/index.html">← Задачи 3.17</a><a href="../../temy/45-kortezhi/index.html">Глава 4.1 в справочнике</a><a href="../index.html">К оглавлению задачника</a><a href="../4-2/index.html">Задачи 4.2 →</a></div>
+        <div class="colophon">
+          <span>Задачи к главе 4.1 · Кортежи · Задачник по Python</span>
+          <span class="author-line">Автор: Макаров Максим Николаевич</span>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

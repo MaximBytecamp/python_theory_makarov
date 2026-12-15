@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F2F1E9">
+  <title>Задачи 4.11 · Вложенные включения · Задачник по Python</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,600;0,7..72,700;1,7..72,400&family=Pixelify+Sans:wght@500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../zadachnik/zadachnik.css">
+</head>
+<body>
+  <div class="book">
+    <div class="book__body">
+      <div class="spine"><span>Задачник · модуль 4 · Словари, множества и кортежи</span></div>
+      <main class="leaf">
+
+<div class="running">
+<p class="eyebrow"><a href="../../index.html" style="text-decoration:none;color:inherit">Справочник по Python</a> · <a href="../index.html" style="text-decoration:none;color:inherit">задачник</a> · модуль 4</p>
+<p class="running__folio">Задачи 4.11</p></div>
+<header class="chapter-head">
+<span class="chapter-num">4.11</span>
+<h1>Задачи к главе<br>«Вложенные включения»</h1>
+<p class="lead">Два <code>for</code> в одном включении дают плоскую последовательность. Если результатом внешнего включения сделать внутренний список, получится таблица. Разницу удобно проверять на прямоугольнике из двух строк и трёх столбцов.</p></header>
+<dl class="passport">
+<div><dt>Глава справочника</dt><dd><a href="../../temy/34-vlozhennye-vklyucheniya/index.html">4.11 Вложенные включения</a></dd></div>
+<div><dt>Можно использовать</dt><dd>главы 1.1–4.11</dd></div>
+<div><dt>Разборов</dt><dd>3 с решением</dd></div>
+<div><dt>Практика</dt><dd>15 задач без решения</dd></div>
+</dl>
+<section class="allowed">
+<b>Уже изучено — этим и решаем</b>
+<div class="chips"><a class="chip" href="../../temy/01-peremennye/index.html"><i>1.1</i>Переменные в программировании</a><a class="chip" href="../../temy/02-tipy-dannyh/index.html"><i>1.2</i>Типы данных в Python</a><a class="chip" href="../../temy/03-print/index.html"><i>1.3</i>Функция <code>print()</code>: вывод данных</a><a class="chip" href="../../temy/04-print-sep-end/index.html"><i>1.4</i>Параметры <code>print()</code>: sep и end</a><a class="chip" href="../../temy/05-input/index.html"><i>1.5</i>Функция <code>input()</code>: ввод данных</a><a class="chip" href="../../temy/06-mnozhestvennoe-prisvaivanie/index.html"><i>1.6</i>Множественное присваивание</a><a class="chip" href="../../temy/07-operatory/index.html"><i>1.7</i>Операторы в Python</a><a class="chip" href="../../temy/08-operacii-deleniya/index.html"><i>1.8</i>Операции деления: /, // и %</a><a class="chip" href="../../temy/09-round-i-format/index.html"><i>1.9</i><code>round()</code> и формат <code>.2f</code></a><a class="chip" href="../../temy/10-logicheskiy-tip/index.html"><i>2.1</i>Логический тип: and, or, not</a><a class="chip" href="../../temy/11-sostavnye-usloviya/index.html"><i>2.2</i>Составление условий без ветвления</a><a class="chip" href="../../temy/12-dvoynoe-sravnenie/index.html"><i>2.3</i>Двойное сравнение и диапазоны</a><a class="chip" href="../../temy/13-if-elif-else/index.html"><i>2.4</i>Операторы ветвления: if, elif, else</a><a class="chip" href="../../temy/14-vlozhennye-usloviya/index.html"><i>2.5</i>Вложенные условия</a><a class="chip" href="../../temy/15-ternarnyy-operator/index.html"><i>2.6</i>Тернарный условный оператор</a><a class="chip" href="../../temy/24-kollekcii/index.html"><i>3.1</i>Коллекции в Python</a><a class="chip" href="../../temy/20-while/index.html"><i>3.2</i>Цикл <code>while</code></a><a class="chip" href="../../temy/21-for-in/index.html"><i>3.3</i>Цикл <code>for in</code></a><a class="chip" href="../../temy/22-range/index.html"><i>3.4</i>Функция <code>range()</code></a><a class="chip" href="../../temy/23-praktika-for/index.html"><i>3.5</i>Практика <code>for in</code></a><a class="chip" href="../../temy/28-indeksy-spiska/index.html"><i>3.6</i>Перебор списка по индексам</a><a class="chip" href="../../temy/29-vlozhennye-cikly/index.html"><i>3.7</i>Вложенные циклы</a><a class="chip" href="../../temy/31-srezy/index.html"><i>3.8</i>Срезы</a><a class="chip" href="../../temy/54-imenovannye-srezy/index.html"><i>3.9</i>Объект <code>slice</code></a><a class="chip" href="../../temy/25-metody-spiskov-1/index.html"><i>3.10</i>Методы списков: часть 1</a><a class="chip" href="../../temy/26-metody-spiskov-2/index.html"><i>3.11</i>Методы списков: часть 2</a><a class="chip" href="../../temy/27-metody-spiskov-3/index.html"><i>3.12</i>Методы списков: часть 3</a><a class="chip" href="../../temy/39-dvumernye-spiski/index.html"><i>3.13</i>Двумерные списки</a><a class="chip" href="../../temy/30-funkcii-kollekciy/index.html"><i>3.14</i>Функции для коллекций</a><a class="chip" href="../../temy/32-sum/index.html"><i>3.15</i>Функция <code>sum()</code></a><a class="chip" href="../../temy/37-truthy-falsy/index.html"><i>3.16</i>Truthy и Falsy</a><a class="chip" href="../../temy/38-logicheskie-znacheniya-i-none/index.html"><i>3.17</i><code>and</code>, <code>or</code> и <code>None</code></a><a class="chip" href="../../temy/45-kortezhi/index.html"><i>4.1</i>Кортежи</a><a class="chip" href="../../temy/46-slovari/index.html"><i>4.2</i>Словари</a><a class="chip" href="../../temy/47-metody-slovarey-1/index.html"><i>4.3</i>Методы словарей: часть 1</a><a class="chip" href="../../temy/48-metody-slovarey-2/index.html"><i>4.4</i>Методы словарей: часть 2</a><a class="chip" href="../../temy/49-mnozhestva/index.html"><i>4.5</i>Множества</a><a class="chip" href="../../temy/50-metody-mnozhestv/index.html"><i>4.6</i>Методы множеств</a><a class="chip" href="../../temy/51-operacii-mnozhestv/index.html"><i>4.7</i>Операции над множествами</a><a class="chip" href="../../temy/52-izmenyayushchie-operacii-mnozhestv/index.html"><i>4.8</i>Изменяющие операции множеств</a><a class="chip" href="../../temy/53-frozenset/index.html"><i>4.9</i><code>frozenset</code></a><a class="chip" href="../../temy/33-vklyucheniya/index.html"><i>4.10</i>Включения</a><a class="chip chip--now" href="../../temy/34-vlozhennye-vklyucheniya/index.html"><i>4.11</i>Вложенные включения</a></div>
+<p>Используйте вложенные включения. Размеры задаются целыми числами от 0 до 10. У прямоугольника сначала вводится высота, затем ширина. Индексы начинаются с нуля, если не сказано иначе. Каждое значение вводите с новой строки.</p></section>
+<nav class="contents"><b>На этой странице</b><ol><li><a href="#r1">Разбор 1. Варианты формы</a></li><li><a href="#r2">Разбор 2. Таблица произведений</a></li><li><a href="#r3">Разбор 3. Замеры без пропусков</a></li><li><a href="#p1">Задача 4.11.1. Пустой зал</a></li><li><a href="#p2">Задача 4.11.2. Номера рядов</a></li><li><a href="#p3">Задача 4.11.3. Номера кресел</a></li><li><a href="#p4">Задача 4.11.4. Адреса ячеек</a></li><li><a href="#p5">Задача 4.11.5. Обход по колонкам</a></li><li><a href="#p6">Задача 4.11.6. Сквозная нумерация</a></li><li><a href="#p7">Задача 4.11.7. Единичная матрица</a></li><li><a href="#p8">Задача 4.11.8. Шахматная доска</a></li><li><a href="#p9">Задача 4.11.9. Треугольник</a></li><li><a href="#p10">Задача 4.11.10. Пары игроков</a></li><li><a href="#p11">Задача 4.11.11. Рамка</a></li><li><a href="#p12">Задача 4.11.12. Развернуть в строку</a></li><li><a href="#p13">Задача 4.11.13. Транспонирование</a></li><li><a href="#p14">Задача 4.11.14. Манхэттенские расстояния</a></li><li><a href="#p15">Задача 4.11.15. Тройки с заданной суммой</a></li><li><a href="#check">Как проверить своё решение</a></li></ol></nav>
+<h2 id="solved"><span class="sec">§1</span>Разборы: как решать и оформлять</h2>
+<article class="task task--solved" id="r1">
+<header class="task__head"><span class="task__num">Разбор 1</span><h3 class="task__title">Варианты формы</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Вводятся строка цветов и строка размеров. Выведите плоский список всех пар (цвет, размер) в порядке ввода, сначала все размеры одного цвета.</p>
+<h4>Как рассуждаем</h4><ol class="steps"><li>Сначала выбираем цвет.</li><li>Для него проходим все размеры, затем меняем цвет.</li><li>Одна пара становится одним элементом общего списка.</li></ol>
+<figure class="code"><figcaption><span>main.py</span><span>решение</span></figcaption><pre>colors = <span class="f">input</span>()
+sizes = <span class="f">input</span>()
+
+variants = [(color, size) <span class="k">for</span> color <span class="k">in</span> colors <span class="k">for</span> size <span class="k">in</span> sizes]
+<span class="f">print</span>(variants)</pre></figure>
+<figure class="code code--out"><figcaption><span>Вывод в терминал</span><span>синим — то, что ввёл пользователь</span></figcaption><pre><span class="typed">RB</span>
+<span class="typed">SM</span>
+[(&#x27;R&#x27;, &#x27;S&#x27;), (&#x27;R&#x27;, &#x27;M&#x27;), (&#x27;B&#x27;, &#x27;S&#x27;), (&#x27;B&#x27;, &#x27;M&#x27;)]</pre></figure>
+<h4>Проверка на других данных</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">G
+L</pre></div><div><b>Вывод</b><pre>[(&#x27;G&#x27;, &#x27;L&#x27;)]</pre></div></div></div><div class="margin-note margin-note--warn"><b>Порядок циклов</b><p>При перестановке циклов пары сгруппируются по размеру.</p></div>
+</div></article>
+<article class="task task--solved" id="r2">
+<header class="task__head"><span class="task__num">Разбор 2</span><h3 class="task__title">Таблица произведений</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводятся высота и ширина. Выведите таблицу произведений номеров строки и столбца, считая с единицы.</p>
+<h4>Как рассуждаем</h4><ol class="steps"><li>Внешнее включение выбирает номер строки.</li><li>Внутреннее перебирает столбцы и создаёт одну строку.</li><li>Верхняя граница <code>range()</code> исключается, поэтому добавляем единицу.</li></ol>
+<figure class="code"><figcaption><span>main.py</span><span>решение</span></figcaption><pre>height = <span class="f">int</span>(<span class="f">input</span>())
+width = <span class="f">int</span>(<span class="f">input</span>())
+
+table = [
+    [row * col <span class="k">for</span> col <span class="k">in</span> <span class="f">range</span>(<span class="n">1</span>, width + <span class="n">1</span>)]
+    <span class="k">for</span> row <span class="k">in</span> <span class="f">range</span>(<span class="n">1</span>, height + <span class="n">1</span>)
+]
+<span class="f">print</span>(table)</pre></figure>
+<figure class="code code--out"><figcaption><span>Вывод в терминал</span><span>синим — то, что ввёл пользователь</span></figcaption><pre><span class="typed">2</span>
+<span class="typed">3</span>
+[[1, 2, 3], [2, 4, 6]]</pre></figure>
+<h4>Проверка на других данных</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">2
+0</pre></div><div><b>Вывод</b><pre>[[], []]</pre></div></div></div><div class="margin-note margin-note--warn"><b>Форма таблицы</b><p>Для высоты 2 и ширины 3 нужны два списка по три числа.</p></div>
+</div></article>
+<article class="task task--solved" id="r3">
+<header class="task__head"><span class="task__num">Разбор 3</span><h3 class="task__title">Замеры без пропусков</h3><span class="level level--3" title="Сложность: повышенная"><i>★★★</i>повышенная</span></header>
+<div class="task__body"><p class="task__text">Вводится число станций. Для каждой вводятся количество показаний и сами целые показания. Код −999 означает пропуск. Выведите плоский список остальных показаний в порядке ввода.</p>
+<h4>Как рассуждаем</h4><ol class="steps"><li>Станции могут прислать разное число замеров. Читаем каждую строку данных отдельно.</li><li>Включение проходит сначала по станциям, затем по замерам каждой станции.</li><li>Отбрасываем только специальный код. Ноль и другие отрицательные числа сохраняем.</li></ol>
+<figure class="code"><figcaption><span>main.py</span><span>решение</span></figcaption><pre>count = <span class="f">int</span>(<span class="f">input</span>())
+stations = []
+<span class="k">for</span> _ <span class="k">in</span> <span class="f">range</span>(count):
+    size = <span class="f">int</span>(<span class="f">input</span>())
+    stations.append([<span class="f">int</span>(<span class="f">input</span>()) <span class="k">for</span> _ <span class="k">in</span> <span class="f">range</span>(size)])
+
+values = [
+    value <span class="k">for</span> row <span class="k">in</span> stations <span class="k">for</span> value <span class="k">in</span> row
+    <span class="k">if</span> value != -<span class="n">999</span>
+]
+<span class="f">print</span>(values)</pre></figure>
+<figure class="code code--out"><figcaption><span>Вывод в терминал</span><span>синим — то, что ввёл пользователь</span></figcaption><pre><span class="typed">3</span>
+<span class="typed">2</span>
+<span class="typed">-1</span>
+<span class="typed">-999</span>
+<span class="typed">0</span>
+<span class="typed">2</span>
+<span class="typed">0</span>
+<span class="typed">5</span>
+[-1, 0, 5]</pre></figure>
+<h4>Проверка на других данных</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">1
+1
+-999</pre></div><div><b>Вывод</b><pre>[]</pre></div></div></div><div class="margin-note margin-note--warn"><b>Пустая станция</b><p>Внутренний цикл для пустого ряда ничего не добавит. Следующая станция всё равно попадёт в обход.</p></div>
+</div></article>
+<h2 id="practice"><span class="sec">§2</span>Задачи для самостоятельной работы</h2>
+<p>Решений здесь нет — только условие и примеры, на которых решение нужно проверить. Сложность отмечена звёздами: <b>★☆☆</b> — прямое применение главы, <b>★★☆</b> — нужно собрать несколько шагов, <b>★★★</b> — есть подвох или требуется догадка.</p>
+<article class="task" id="p1">
+<header class="task__head"><span class="task__num">Задача 4.11.1</span><h3 class="task__title">Пустой зал</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Вводятся размеры. Выведите таблицу из нулей с независимыми строками.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">2
+3</pre></div><div><b>Вывод</b><pre>[[0, 0, 0], [0, 0, 0]]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">1
+0</pre></div><div><b>Вывод</b><pre>[[]]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Внутреннее включение создаёт один ряд.</p></details>
+</div></article>
+<article class="task" id="p2">
+<header class="task__head"><span class="task__num">Задача 4.11.2</span><h3 class="task__title">Номера рядов</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Вводятся размеры. Заполните каждую клетку номером её ряда с единицы. Выведите таблицу.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">2
+3</pre></div><div><b>Вывод</b><pre>[[1, 1, 1], [2, 2, 2]]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">0
+2</pre></div><div><b>Вывод</b><pre>[]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Во внутреннем выражении доступен внешний индекс.</p></details>
+</div></article>
+<article class="task" id="p3">
+<header class="task__head"><span class="task__num">Задача 4.11.3</span><h3 class="task__title">Номера кресел</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Вводятся размеры. В каждом ряду пронумеруйте места от 1. Выведите таблицу.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">2
+3</pre></div><div><b>Вывод</b><pre>[[1, 2, 3], [1, 2, 3]]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">3
+0</pre></div><div><b>Вывод</b><pre>[[], [], []]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Номер зависит только от столбца.</p></details>
+</div></article>
+<article class="task" id="p4">
+<header class="task__head"><span class="task__num">Задача 4.11.4</span><h3 class="task__title">Адреса ячеек</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Вводятся размеры. Выведите плоский список пар (ряд, столбец) по строкам слева направо.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">2
+3</pre></div><div><b>Вывод</b><pre>[(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2)]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">0
+1</pre></div><div><b>Вывод</b><pre>[]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Внешний <code>for</code> отвечает за ряд.</p></details>
+</div></article>
+<article class="task" id="p5">
+<header class="task__head"><span class="task__num">Задача 4.11.5</span><h3 class="task__title">Обход по колонкам</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Вводятся размеры. Выведите плоский список пар (ряд, столбец) сверху вниз по каждому столбцу слева направо.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">2
+3</pre></div><div><b>Вывод</b><pre>[(0, 0), (1, 0), (0, 1), (1, 1), (0, 2), (1, 2)]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">1
+2</pre></div><div><b>Вывод</b><pre>[(0, 0), (0, 1)]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Первым меняется индекс внутреннего цикла.</p></details>
+</div></article>
+<article class="task" id="p6">
+<header class="task__head"><span class="task__num">Задача 4.11.6</span><h3 class="task__title">Сквозная нумерация</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводятся размеры. Заполните таблицу числами от 1 по строкам. Выведите таблицу.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">2
+3</pre></div><div><b>Вывод</b><pre>[[1, 2, 3], [4, 5, 6]]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">2
+0</pre></div><div><b>Вывод</b><pre>[[], []]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>До текущего ряда заполнено несколько полных рядов.</p></details>
+</div></article>
+<article class="task" id="p7">
+<header class="task__head"><span class="task__num">Задача 4.11.7</span><h3 class="task__title">Единичная матрица</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводится сторона квадрата. Выведите таблицу с единицами на главной диагонали и нулями вне её.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">3</pre></div><div><b>Вывод</b><pre>[[1, 0, 0], [0, 1, 0], [0, 0, 1]]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">0</pre></div><div><b>Вывод</b><pre>[]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Сравните индексы ячейки.</p></details>
+</div></article>
+<article class="task" id="p8">
+<header class="task__head"><span class="task__num">Задача 4.11.8</span><h3 class="task__title">Шахматная доска</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводятся размеры. Выведите таблицу чередующихся нулей и единиц с нулём слева сверху. По вертикали значения тоже чередуются.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">2
+3</pre></div><div><b>Вывод</b><pre>[[0, 1, 0], [1, 0, 1]]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">3
+1</pre></div><div><b>Вывод</b><pre>[[0], [1], [0]]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Проверьте чётность суммы индексов.</p></details>
+</div></article>
+<article class="task" id="p9">
+<header class="task__head"><span class="task__num">Задача 4.11.9</span><h3 class="task__title">Треугольник</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводится высота. Выведите таблицу, где строка с номером <code>k</code> от единицы содержит числа от 1 до <code>k.</code></p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">3</pre></div><div><b>Вывод</b><pre>[[1], [1, 2], [1, 2, 3]]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">0</pre></div><div><b>Вывод</b><pre>[]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Длина внутреннего диапазона зависит от строки.</p></details>
+</div></article>
+<article class="task" id="p10">
+<header class="task__head"><span class="task__num">Задача 4.11.10</span><h3 class="task__title">Пары игроков</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводится число игроков. Выведите плоский список всех пар номеров от 1 до этого числа, где первый меньше второго. Сортируйте по первому, затем по второму.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">4</pre></div><div><b>Вывод</b><pre>[(1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">1</pre></div><div><b>Вывод</b><pre>[]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Второй диапазон начинается за первым игроком.</p></details>
+</div></article>
+<article class="task" id="p11">
+<header class="task__head"><span class="task__num">Задача 4.11.11</span><h3 class="task__title">Рамка</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводятся размеры. Выведите таблицу с единицами по краям и нулями внутри.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">3
+4</pre></div><div><b>Вывод</b><pre>[[1, 1, 1, 1], [1, 0, 0, 1], [1, 1, 1, 1]]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">1
+3</pre></div><div><b>Вывод</b><pre>[[1, 1, 1]]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Проверьте, первый или последний это ряд либо столбец.</p></details>
+</div></article>
+<article class="task" id="p12">
+<header class="task__head"><span class="task__num">Задача 4.11.12</span><h3 class="task__title">Развернуть в строку</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводятся размеры, затем целые элементы таблицы по строкам. Соберите таблицу, затем выведите плоский список только положительных элементов в порядке чтения.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">2
+3
+1
+0
+-1
+5
+4
+0</pre></div><div><b>Вывод</b><pre>[1, 5, 4]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">1
+2
+0
+-3</pre></div><div><b>Вывод</b><pre>[]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Поставьте условие после перебора элементов ряда.</p></details>
+</div></article>
+<article class="task" id="p13">
+<header class="task__head"><span class="task__num">Задача 4.11.13</span><h3 class="task__title">Транспонирование</h3><span class="level level--3" title="Сложность: повышенная"><i>★★★</i>повышенная</span></header>
+<div class="task__body"><p class="task__text">Вводятся положительные размеры и целые элементы по строкам. Выведите таблицу, где каждый исходный столбец стал строкой.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">2
+3
+1
+2
+3
+4
+5
+6</pre></div><div><b>Вывод</b><pre>[[1, 4], [2, 5], [3, 6]]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">2
+1
+8
+9</pre></div><div><b>Вывод</b><pre>[[8, 9]]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Внешний цикл проходит по старым столбцам.</p></details>
+</div></article>
+<article class="task" id="p14">
+<header class="task__head"><span class="task__num">Задача 4.11.14</span><h3 class="task__title">Манхэттенские расстояния</h3><span class="level level--3" title="Сложность: повышенная"><i>★★★</i>повышенная</span></header>
+<div class="task__body"><p class="task__text">Вводятся размеры и индексы выбранной клетки внутри таблицы. Для каждой клетки вычислите сумму модулей разностей индексов с выбранной. Выведите таблицу расстояний.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">2
+3
+0
+1</pre></div><div><b>Вывод</b><pre>[[1, 0, 1], [2, 1, 2]]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">1
+1
+0
+0</pre></div><div><b>Вывод</b><pre>[[0]]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Сложите расстояния по вертикали и горизонтали.</p></details>
+</div></article>
+<article class="task" id="p15">
+<header class="task__head"><span class="task__num">Задача 4.11.15</span><h3 class="task__title">Тройки с заданной суммой</h3><span class="level level--3" title="Сложность: повышенная"><i>★★★</i>повышенная</span></header>
+<div class="task__body"><p class="task__text">Вводится число <code>n.</code> Выведите плоский список всех троек целых чисел от 0 до <code>n</code> с суммой <code>n</code> в порядке возрастания первого, затем второго числа.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">2</pre></div><div><b>Вывод</b><pre>[(0, 0, 2), (0, 1, 1), (0, 2, 0), (1, 0, 1), (1, 1, 0), (2, 0, 0)]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">0</pre></div><div><b>Вывод</b><pre>[(0, 0, 0)]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>После выбора двух чисел третье однозначно известно. Ограничьте второй диапазон.</p></details>
+</div></article>
+<h2 id="check"><span class="sec">§3</span>Как проверить своё решение</h2>
+<ol class="steps"><li>Запустите программу и введите значения из колонки «Ввод» — каждое значение отдельной строкой, после каждого <kbd>Enter</kbd>.</li><li>Сравните то, что напечатала программа, с колонкой «Вывод» — символ в символ: пробелы, двоеточия, количество знаков после точки.</li><li>Подсказки <code>input()</code> в примерах не показаны: текст подсказки у каждого свой, проверяется только результат.</li><li>Прогоните все примеры, а не только первый: второй обычно ловит ошибку, которую первый пропускает.</li></ol>
+<div class="margin-note"><b>Оформление, которое проверяют</b><p>Имена переменных называют смысл: <code>total_cost</code>, а не <code>x</code>. Данные — вверху, расчёт — отдельными строками, вывод — в конце. Одно и то же выражение не повторяется: результат сохраняется в переменную и дальше используется по имени.</p></div>
+<div class="pager"><a href="../4-10/index.html">← Задачи 4.10</a><a href="../../temy/34-vlozhennye-vklyucheniya/index.html">Глава 4.11 в справочнике</a><a href="../index.html">К оглавлению задачника</a></div>
+        <div class="colophon">
+          <span>Задачи к главе 4.11 · Вложенные включения · Задачник по Python</span>
+          <span class="author-line">Автор: Макаров Максим Николаевич</span>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

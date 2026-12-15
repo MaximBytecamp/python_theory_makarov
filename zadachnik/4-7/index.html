@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F2F1E9">
+  <title>Задачи 4.7 · Операции над множествами · Задачник по Python</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,600;0,7..72,700;1,7..72,400&family=Pixelify+Sans:wght@500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../zadachnik/zadachnik.css">
+</head>
+<body>
+  <div class="book">
+    <div class="book__body">
+      <div class="spine"><span>Задачник · модуль 4 · Словари, множества и кортежи</span></div>
+      <main class="leaf">
+
+<div class="running">
+<p class="eyebrow"><a href="../../index.html" style="text-decoration:none;color:inherit">Справочник по Python</a> · <a href="../index.html" style="text-decoration:none;color:inherit">задачник</a> · модуль 4</p>
+<p class="running__folio">Задачи 4.7</p></div>
+<header class="chapter-head">
+<span class="chapter-num">4.7</span>
+<h1>Задачи к главе<br>«Операции над множествами»</h1>
+<p class="lead">В двух списках гостей можно искать общие имена, всех приглашённых или тех, кто пришёл только на одну встречу. Перед выбором операции решите, что делать с гостем, который есть в обеих группах.</p></header>
+<dl class="passport">
+<div><dt>Глава справочника</dt><dd><a href="../../temy/51-operacii-mnozhestv/index.html">4.7 Операции над множествами</a></dd></div>
+<div><dt>Можно использовать</dt><dd>главы 1.1–4.7</dd></div>
+<div><dt>Разборов</dt><dd>3 с решением</dd></div>
+<div><dt>Практика</dt><dd>15 задач без решения</dd></div>
+</dl>
+<section class="allowed">
+<b>Уже изучено — этим и решаем</b>
+<div class="chips"><a class="chip" href="../../temy/01-peremennye/index.html"><i>1.1</i>Переменные в программировании</a><a class="chip" href="../../temy/02-tipy-dannyh/index.html"><i>1.2</i>Типы данных в Python</a><a class="chip" href="../../temy/03-print/index.html"><i>1.3</i>Функция <code>print()</code>: вывод данных</a><a class="chip" href="../../temy/04-print-sep-end/index.html"><i>1.4</i>Параметры <code>print()</code>: sep и end</a><a class="chip" href="../../temy/05-input/index.html"><i>1.5</i>Функция <code>input()</code>: ввод данных</a><a class="chip" href="../../temy/06-mnozhestvennoe-prisvaivanie/index.html"><i>1.6</i>Множественное присваивание</a><a class="chip" href="../../temy/07-operatory/index.html"><i>1.7</i>Операторы в Python</a><a class="chip" href="../../temy/08-operacii-deleniya/index.html"><i>1.8</i>Операции деления: /, // и %</a><a class="chip" href="../../temy/09-round-i-format/index.html"><i>1.9</i><code>round()</code> и формат <code>.2f</code></a><a class="chip" href="../../temy/10-logicheskiy-tip/index.html"><i>2.1</i>Логический тип: and, or, not</a><a class="chip" href="../../temy/11-sostavnye-usloviya/index.html"><i>2.2</i>Составление условий без ветвления</a><a class="chip" href="../../temy/12-dvoynoe-sravnenie/index.html"><i>2.3</i>Двойное сравнение и диапазоны</a><a class="chip" href="../../temy/13-if-elif-else/index.html"><i>2.4</i>Операторы ветвления: if, elif, else</a><a class="chip" href="../../temy/14-vlozhennye-usloviya/index.html"><i>2.5</i>Вложенные условия</a><a class="chip" href="../../temy/15-ternarnyy-operator/index.html"><i>2.6</i>Тернарный условный оператор</a><a class="chip" href="../../temy/24-kollekcii/index.html"><i>3.1</i>Коллекции в Python</a><a class="chip" href="../../temy/20-while/index.html"><i>3.2</i>Цикл <code>while</code></a><a class="chip" href="../../temy/21-for-in/index.html"><i>3.3</i>Цикл <code>for in</code></a><a class="chip" href="../../temy/22-range/index.html"><i>3.4</i>Функция <code>range()</code></a><a class="chip" href="../../temy/23-praktika-for/index.html"><i>3.5</i>Практика <code>for in</code></a><a class="chip" href="../../temy/28-indeksy-spiska/index.html"><i>3.6</i>Перебор списка по индексам</a><a class="chip" href="../../temy/29-vlozhennye-cikly/index.html"><i>3.7</i>Вложенные циклы</a><a class="chip" href="../../temy/31-srezy/index.html"><i>3.8</i>Срезы</a><a class="chip" href="../../temy/54-imenovannye-srezy/index.html"><i>3.9</i>Объект <code>slice</code></a><a class="chip" href="../../temy/25-metody-spiskov-1/index.html"><i>3.10</i>Методы списков: часть 1</a><a class="chip" href="../../temy/26-metody-spiskov-2/index.html"><i>3.11</i>Методы списков: часть 2</a><a class="chip" href="../../temy/27-metody-spiskov-3/index.html"><i>3.12</i>Методы списков: часть 3</a><a class="chip" href="../../temy/39-dvumernye-spiski/index.html"><i>3.13</i>Двумерные списки</a><a class="chip" href="../../temy/30-funkcii-kollekciy/index.html"><i>3.14</i>Функции для коллекций</a><a class="chip" href="../../temy/32-sum/index.html"><i>3.15</i>Функция <code>sum()</code></a><a class="chip" href="../../temy/37-truthy-falsy/index.html"><i>3.16</i>Truthy и Falsy</a><a class="chip" href="../../temy/38-logicheskie-znacheniya-i-none/index.html"><i>3.17</i><code>and</code>, <code>or</code> и <code>None</code></a><a class="chip" href="../../temy/45-kortezhi/index.html"><i>4.1</i>Кортежи</a><a class="chip" href="../../temy/46-slovari/index.html"><i>4.2</i>Словари</a><a class="chip" href="../../temy/47-metody-slovarey-1/index.html"><i>4.3</i>Методы словарей: часть 1</a><a class="chip" href="../../temy/48-metody-slovarey-2/index.html"><i>4.4</i>Методы словарей: часть 2</a><a class="chip" href="../../temy/49-mnozhestva/index.html"><i>4.5</i>Множества</a><a class="chip" href="../../temy/50-metody-mnozhestv/index.html"><i>4.6</i>Методы множеств</a><a class="chip chip--now" href="../../temy/51-operacii-mnozhestv/index.html"><i>4.7</i>Операции над множествами</a></div>
+<p>Вводятся две строки кодов, по одному символу на код. В некоторых задачах есть третья строка. Каждый набор преобразуйте в множество. Состав выводите отсортированным списком. Каждое значение вводите с новой строки.</p></section>
+<nav class="contents"><b>На этой странице</b><ol><li><a href="#r1">Разбор 1. Потерянные посылки</a></li><li><a href="#r2">Разбор 2. Соседние смены</a></li><li><a href="#r3">Разбор 3. Ровно две встречи</a></li><li><a href="#p1">Задача 4.7.1. Общий каталог</a></li><li><a href="#p2">Задача 4.7.2. Два концерта</a></li><li><a href="#p3">Задача 4.7.3. Не сдали</a></li><li><a href="#p4">Задача 4.7.4. Гости без заявки</a></li><li><a href="#p5">Задача 4.7.5. Ровно один день</a></li><li><a href="#p6">Задача 4.7.6. Хватает деталей</a></li><li><a href="#p7">Задача 4.7.7. Строгое расширение</a></li><li><a href="#p8">Задача 4.7.8. Без пересечений</a></li><li><a href="#p9">Задача 4.7.9. Цена замены</a></li><li><a href="#p10">Задача 4.7.10. Три зачёта</a></li><li><a href="#p11">Задача 4.7.11. Резерв</a></li><li><a href="#p12">Задача 4.7.12. Доступ по одному пропуску</a></li><li><a href="#p13">Задача 4.7.13. Большинство</a></li><li><a href="#p14">Задача 4.7.14. Только один клуб</a></li><li><a href="#p15">Задача 4.7.15. Совпадение вкусов</a></li><li><a href="#check">Как проверить своё решение</a></li></ol></nav>
+<h2 id="solved"><span class="sec">§1</span>Разборы: как решать и оформлять</h2>
+<article class="task task--solved" id="r1">
+<header class="task__head"><span class="task__num">Разбор 1</span><h3 class="task__title">Потерянные посылки</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Вводятся строки кодов отправленных и полученных посылок. Выведите отсортированный список недоставленных кодов.</p>
+<h4>Как рассуждаем</h4><ol class="steps"><li>В первом наборе все отправления.</li><li>Из него вычитаем коды, получение которых подтвердили.</li><li>Оставшиеся коды сортируем для отчёта.</li></ol>
+<figure class="code"><figcaption><span>main.py</span><span>решение</span></figcaption><pre>sent = <span class="f">set</span>(<span class="f">input</span>())
+received = <span class="f">set</span>(<span class="f">input</span>())
+
+missing = sent - received
+<span class="f">print</span>(<span class="f">sorted</span>(missing))</pre></figure>
+<figure class="code code--out"><figcaption><span>Вывод в терминал</span><span>синим — то, что ввёл пользователь</span></figcaption><pre><span class="typed">ABC</span>
+<span class="typed">BCX</span>
+[&#x27;A&#x27;]</pre></figure>
+<h4>Проверка на других данных</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">AB
+BA</pre></div><div><b>Вывод</b><pre>[]</pre></div></div></div><div class="margin-note margin-note--warn"><b>Направление разности</b><p>Обратная разность покажет посылки без записи об отправке.</p></div>
+</div></article>
+<article class="task task--solved" id="r2">
+<header class="task__head"><span class="task__num">Разбор 2</span><h3 class="task__title">Соседние смены</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводятся две строки кодов сотрудников. Выведите число сотрудников за оба дня без повторов и на следующей строке число тех, кто работал оба дня.</p>
+<h4>Как рассуждаем</h4><ol class="steps"><li>Объединение содержит всех выходивших на работу.</li><li>Пересечение оставляет только работавших в обе смены.</li><li>Считаем размеры готовых наборов.</li></ol>
+<figure class="code"><figcaption><span>main.py</span><span>решение</span></figcaption><pre>first = <span class="f">set</span>(<span class="f">input</span>())
+second = <span class="f">set</span>(<span class="f">input</span>())
+
+team = first | second
+both = first &amp; second
+<span class="f">print</span>(<span class="f">len</span>(team))
+<span class="f">print</span>(<span class="f">len</span>(both))</pre></figure>
+<figure class="code code--out"><figcaption><span>Вывод в терминал</span><span>синим — то, что ввёл пользователь</span></figcaption><pre><span class="typed">ABC</span>
+<span class="typed">BCD</span>
+4
+2</pre></figure>
+<h4>Проверка на других данных</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">A
+B</pre></div><div><b>Вывод</b><pre>2
+0</pre></div></div></div><div class="margin-note margin-note--warn"><b>Двойной счёт</b><p>При сложении длин смен один сотрудник мог бы попасть в итог дважды.</p></div>
+</div></article>
+<article class="task task--solved" id="r3">
+<header class="task__head"><span class="task__num">Разбор 3</span><h3 class="task__title">Ровно две встречи</h3><span class="level level--3" title="Сложность: повышенная"><i>★★★</i>повышенная</span></header>
+<div class="task__body"><p class="task__text">Вводятся строки участников трёх встреч. Выведите отсортированный список посетивших ровно две.</p>
+<h4>Как рассуждаем</h4><ol class="steps"><li>Объединяем три попарных пересечения. Получаем тех, кто был хотя бы дважды.</li><li>Отдельно находим посетивших все три встречи.</li><li>Убираем их из первого результата.</li></ol>
+<figure class="code"><figcaption><span>main.py</span><span>решение</span></figcaption><pre>a = <span class="f">set</span>(<span class="f">input</span>())
+b = <span class="f">set</span>(<span class="f">input</span>())
+c = <span class="f">set</span>(<span class="f">input</span>())
+
+at_least_two = (a &amp; b) | (a &amp; c) | (b &amp; c)
+all_three = a &amp; b &amp; c
+<span class="f">print</span>(<span class="f">sorted</span>(at_least_two - all_three))</pre></figure>
+<figure class="code code--out"><figcaption><span>Вывод в терминал</span><span>синим — то, что ввёл пользователь</span></figcaption><pre><span class="typed">ABX</span>
+<span class="typed">BCX</span>
+<span class="typed">ACX</span>
+[&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;]</pre></figure>
+<h4>Проверка на других данных</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">A
+A
+A</pre></div><div><b>Вывод</b><pre>[]</pre></div></div></div><div class="margin-note margin-note--warn"><b>Проверка границы</b><p>Участник всех трёх встреч входит в каждое попарное пересечение, поэтому его нужно убрать явно.</p></div>
+</div></article>
+<h2 id="practice"><span class="sec">§2</span>Задачи для самостоятельной работы</h2>
+<p>Решений здесь нет — только условие и примеры, на которых решение нужно проверить. Сложность отмечена звёздами: <b>★☆☆</b> — прямое применение главы, <b>★★☆</b> — нужно собрать несколько шагов, <b>★★★</b> — есть подвох или требуется догадка.</p>
+<article class="task" id="p1">
+<header class="task__head"><span class="task__num">Задача 4.7.1</span><h3 class="task__title">Общий каталог</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Выведите состав всех кодов из двух каталогов.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">AB
+BC</pre></div><div><b>Вывод</b><pre>[&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">AA
+A</pre></div><div><b>Вывод</b><pre>[&#x27;A&#x27;]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Совпадения входят один раз.</p></details>
+</div></article>
+<article class="task" id="p2">
+<header class="task__head"><span class="task__num">Задача 4.7.2</span><h3 class="task__title">Два концерта</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Выведите состав зрителей, посетивших оба концерта.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">ABC
+BC</pre></div><div><b>Вывод</b><pre>[&#x27;B&#x27;, &#x27;C&#x27;]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">A
+B</pre></div><div><b>Вывод</b><pre>[]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Оставьте общую часть.</p></details>
+</div></article>
+<article class="task" id="p3">
+<header class="task__head"><span class="task__num">Задача 4.7.3</span><h3 class="task__title">Не сдали</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Первая строка содержит группу, вторая — сдавших работу. Выведите состав должников.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">ABC
+CA</pre></div><div><b>Вывод</b><pre>[&#x27;B&#x27;]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">AB
+ABC</pre></div><div><b>Вывод</b><pre>[]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Начните с группы.</p></details>
+</div></article>
+<article class="task" id="p4">
+<header class="task__head"><span class="task__num">Задача 4.7.4</span><h3 class="task__title">Гости без заявки</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Даны заявки и фактические проходы. Выведите состав пришедших без заявки.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">AB
+AC</pre></div><div><b>Вывод</b><pre>[&#x27;C&#x27;]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">ABC
+BA</pre></div><div><b>Вывод</b><pre>[]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Из проходов уберите заявки.</p></details>
+</div></article>
+<article class="task" id="p5">
+<header class="task__head"><span class="task__num">Задача 4.7.5</span><h3 class="task__title">Ровно один день</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Выведите состав тех, кто пришёл только в один из дней.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">AB
+BC</pre></div><div><b>Вывод</b><pre>[&#x27;A&#x27;, &#x27;C&#x27;]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">AB
+BA</pre></div><div><b>Вывод</b><pre>[]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Уберите общую часть из объединения.</p></details>
+</div></article>
+<article class="task" id="p6">
+<header class="task__head"><span class="task__num">Задача 4.7.6</span><h3 class="task__title">Хватает деталей</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Даны необходимые и имеющиеся детали. Выведите <code>True</code>, если все необходимые виды есть, иначе <code>False.</code></p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">BA
+AB</pre></div><div><b>Вывод</b><pre>True</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">AC
+A</pre></div><div><b>Вывод</b><pre>False</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Равенство допустимо.</p></details>
+</div></article>
+<article class="task" id="p7">
+<header class="task__head"><span class="task__num">Задача 4.7.7</span><h3 class="task__title">Строгое расширение</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Выведите <code>True</code>, если второй набор содержит весь первый и хотя бы один новый код, иначе <code>False.</code></p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">AB
+ABC</pre></div><div><b>Вывод</b><pre>True</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">AB
+BA</pre></div><div><b>Вывод</b><pre>False</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Нужна строгая проверка.</p></details>
+</div></article>
+<article class="task" id="p8">
+<header class="task__head"><span class="task__num">Задача 4.7.8</span><h3 class="task__title">Без пересечений</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Проверьте методом <code>isdisjoint()</code>, что у двух смен нет общих сотрудников. Выведите результат.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">AB
+CD</pre></div><div><b>Вывод</b><pre>True</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">AB
+BC</pre></div><div><b>Вывод</b><pre>False</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Достаточно одного совпадения для отрицательного ответа.</p></details>
+</div></article>
+<article class="task" id="p9">
+<header class="task__head"><span class="task__num">Задача 4.7.9</span><h3 class="task__title">Цена замены</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Одним действием можно добавить либо убрать один код. Сколько действий нужно для превращения первого набора во второй?</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">ABC
+BCD</pre></div><div><b>Вывод</b><pre>2</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">AA
+A</pre></div><div><b>Вывод</b><pre>0</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Каждое различие требует одного действия.</p></details>
+</div></article>
+<article class="task" id="p10">
+<header class="task__head"><span class="task__num">Задача 4.7.10</span><h3 class="task__title">Три зачёта</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводится также третий набор. Выведите состав тех, кто сдал все три зачёта.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">ABC
+BC
+CD</pre></div><div><b>Вывод</b><pre>[&#x27;C&#x27;]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">AB
+BC
+CA</pre></div><div><b>Вывод</b><pre>[]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Пересеките три набора.</p></details>
+</div></article>
+<article class="task" id="p11">
+<header class="task__head"><span class="task__num">Задача 4.7.11</span><h3 class="task__title">Резерв</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Третий набор — занятые сотрудники. Выведите состав свободных сотрудников из первых двух списков вместе.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">AB
+BC
+AC</pre></div><div><b>Вывод</b><pre>[&#x27;B&#x27;]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">A
+A
+A</pre></div><div><b>Вывод</b><pre>[]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Объедините кандидатов до исключения.</p></details>
+</div></article>
+<article class="task" id="p12">
+<header class="task__head"><span class="task__num">Задача 4.7.12</span><h3 class="task__title">Доступ по одному пропуску</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Первая строка задаёт требования, вторая и третья — возможности двух пропусков. Выведите <code>True</code>, если хотя бы одного пропуска достаточно самого по себе, иначе <code>False.</code></p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">AB
+A
+B</pre></div><div><b>Вывод</b><pre>False</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">AB
+AB
+C</pre></div><div><b>Вывод</b><pre>True</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Не смешивайте возможности разных пропусков.</p></details>
+</div></article>
+<article class="task" id="p13">
+<header class="task__head"><span class="task__num">Задача 4.7.13</span><h3 class="task__title">Большинство</h3><span class="level level--3" title="Сложность: повышенная"><i>★★★</i>повышенная</span></header>
+<div class="task__body"><p class="task__text">Есть третья строка. Выведите состав кодов, попавших хотя бы в два из трёх наборов.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">AB
+BC
+AC</pre></div><div><b>Вывод</b><pre>[&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">AX
+AY
+AZ</pre></div><div><b>Вывод</b><pre>[&#x27;A&#x27;]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Объедините попарные пересечения.</p></details>
+</div></article>
+<article class="task" id="p14">
+<header class="task__head"><span class="task__num">Задача 4.7.14</span><h3 class="task__title">Только один клуб</h3><span class="level level--3" title="Сложность: повышенная"><i>★★★</i>повышенная</span></header>
+<div class="task__body"><p class="task__text">Есть третья строка. Выведите состав участников ровно одного клуба.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">AX
+BX
+CX</pre></div><div><b>Вывод</b><pre>[&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">AB
+BC
+CA</pre></div><div><b>Вывод</b><pre>[]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Тройная симметрическая разность сохранит и участников всех трёх клубов. Исключите их.</p></details>
+</div></article>
+<article class="task" id="p15">
+<header class="task__head"><span class="task__num">Задача 4.7.15</span><h3 class="task__title">Совпадение вкусов</h3><span class="level level--3" title="Сложность: повышенная"><i>★★★</i>повышенная</span></header>
+<div class="task__body"><p class="task__text">Выведите целый процент общих кодов от всех разных кодов двух непустых наборов. Дробную часть отбросьте.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">AB
+BC</pre></div><div><b>Вывод</b><pre>33</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">BA
+AB</pre></div><div><b>Вывод</b><pre>100</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Умножьте числитель на 100 до целочисленного деления.</p></details>
+</div></article>
+<h2 id="check"><span class="sec">§3</span>Как проверить своё решение</h2>
+<ol class="steps"><li>Запустите программу и введите значения из колонки «Ввод» — каждое значение отдельной строкой, после каждого <kbd>Enter</kbd>.</li><li>Сравните то, что напечатала программа, с колонкой «Вывод» — символ в символ: пробелы, двоеточия, количество знаков после точки.</li><li>Подсказки <code>input()</code> в примерах не показаны: текст подсказки у каждого свой, проверяется только результат.</li><li>Прогоните все примеры, а не только первый: второй обычно ловит ошибку, которую первый пропускает.</li></ol>
+<div class="margin-note"><b>Оформление, которое проверяют</b><p>Имена переменных называют смысл: <code>total_cost</code>, а не <code>x</code>. Данные — вверху, расчёт — отдельными строками, вывод — в конце. Одно и то же выражение не повторяется: результат сохраняется в переменную и дальше используется по имени.</p></div>
+<div class="pager"><a href="../4-6/index.html">← Задачи 4.6</a><a href="../../temy/51-operacii-mnozhestv/index.html">Глава 4.7 в справочнике</a><a href="../index.html">К оглавлению задачника</a><a href="../4-8/index.html">Задачи 4.8 →</a></div>
+        <div class="colophon">
+          <span>Задачи к главе 4.7 · Операции над множествами · Задачник по Python</span>
+          <span class="author-line">Автор: Макаров Максим Николаевич</span>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

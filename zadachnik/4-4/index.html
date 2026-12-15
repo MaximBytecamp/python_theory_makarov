@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F2F1E9">
+  <title>Задачи 4.4 · Методы словарей: часть 2 · Задачник по Python</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,600;0,7..72,700;1,7..72,400&family=Pixelify+Sans:wght@500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../zadachnik/zadachnik.css">
+</head>
+<body>
+  <div class="book">
+    <div class="book__body">
+      <div class="spine"><span>Задачник · модуль 4 · Словари, множества и кортежи</span></div>
+      <main class="leaf">
+
+<div class="running">
+<p class="eyebrow"><a href="../../index.html" style="text-decoration:none;color:inherit">Справочник по Python</a> · <a href="../index.html" style="text-decoration:none;color:inherit">задачник</a> · модуль 4</p>
+<p class="running__folio">Задачи 4.4</p></div>
+<header class="chapter-head">
+<span class="chapter-num">4.4</span>
+<h1>Задачи к главе<br>«Методы словарей: часть 2»</h1>
+<p class="lead">Если сохранить <code>keys()</code>, а потом добавить в словарь новую запись, она появится и в сохранённом представлении. Список ключей, сделанный до добавления, останется прежним.</p></header>
+<dl class="passport">
+<div><dt>Глава справочника</dt><dd><a href="../../temy/48-metody-slovarey-2/index.html">4.4 Методы словарей: часть 2</a></dd></div>
+<div><dt>Можно использовать</dt><dd>главы 1.1–4.4</dd></div>
+<div><dt>Разборов</dt><dd>3 с решением</dd></div>
+<div><dt>Практика</dt><dd>15 задач без решения</dd></div>
+</dl>
+<section class="allowed">
+<b>Уже изучено — этим и решаем</b>
+<div class="chips"><a class="chip" href="../../temy/01-peremennye/index.html"><i>1.1</i>Переменные в программировании</a><a class="chip" href="../../temy/02-tipy-dannyh/index.html"><i>1.2</i>Типы данных в Python</a><a class="chip" href="../../temy/03-print/index.html"><i>1.3</i>Функция <code>print()</code>: вывод данных</a><a class="chip" href="../../temy/04-print-sep-end/index.html"><i>1.4</i>Параметры <code>print()</code>: sep и end</a><a class="chip" href="../../temy/05-input/index.html"><i>1.5</i>Функция <code>input()</code>: ввод данных</a><a class="chip" href="../../temy/06-mnozhestvennoe-prisvaivanie/index.html"><i>1.6</i>Множественное присваивание</a><a class="chip" href="../../temy/07-operatory/index.html"><i>1.7</i>Операторы в Python</a><a class="chip" href="../../temy/08-operacii-deleniya/index.html"><i>1.8</i>Операции деления: /, // и %</a><a class="chip" href="../../temy/09-round-i-format/index.html"><i>1.9</i><code>round()</code> и формат <code>.2f</code></a><a class="chip" href="../../temy/10-logicheskiy-tip/index.html"><i>2.1</i>Логический тип: and, or, not</a><a class="chip" href="../../temy/11-sostavnye-usloviya/index.html"><i>2.2</i>Составление условий без ветвления</a><a class="chip" href="../../temy/12-dvoynoe-sravnenie/index.html"><i>2.3</i>Двойное сравнение и диапазоны</a><a class="chip" href="../../temy/13-if-elif-else/index.html"><i>2.4</i>Операторы ветвления: if, elif, else</a><a class="chip" href="../../temy/14-vlozhennye-usloviya/index.html"><i>2.5</i>Вложенные условия</a><a class="chip" href="../../temy/15-ternarnyy-operator/index.html"><i>2.6</i>Тернарный условный оператор</a><a class="chip" href="../../temy/24-kollekcii/index.html"><i>3.1</i>Коллекции в Python</a><a class="chip" href="../../temy/20-while/index.html"><i>3.2</i>Цикл <code>while</code></a><a class="chip" href="../../temy/21-for-in/index.html"><i>3.3</i>Цикл <code>for in</code></a><a class="chip" href="../../temy/22-range/index.html"><i>3.4</i>Функция <code>range()</code></a><a class="chip" href="../../temy/23-praktika-for/index.html"><i>3.5</i>Практика <code>for in</code></a><a class="chip" href="../../temy/28-indeksy-spiska/index.html"><i>3.6</i>Перебор списка по индексам</a><a class="chip" href="../../temy/29-vlozhennye-cikly/index.html"><i>3.7</i>Вложенные циклы</a><a class="chip" href="../../temy/31-srezy/index.html"><i>3.8</i>Срезы</a><a class="chip" href="../../temy/54-imenovannye-srezy/index.html"><i>3.9</i>Объект <code>slice</code></a><a class="chip" href="../../temy/25-metody-spiskov-1/index.html"><i>3.10</i>Методы списков: часть 1</a><a class="chip" href="../../temy/26-metody-spiskov-2/index.html"><i>3.11</i>Методы списков: часть 2</a><a class="chip" href="../../temy/27-metody-spiskov-3/index.html"><i>3.12</i>Методы списков: часть 3</a><a class="chip" href="../../temy/39-dvumernye-spiski/index.html"><i>3.13</i>Двумерные списки</a><a class="chip" href="../../temy/30-funkcii-kollekciy/index.html"><i>3.14</i>Функции для коллекций</a><a class="chip" href="../../temy/32-sum/index.html"><i>3.15</i>Функция <code>sum()</code></a><a class="chip" href="../../temy/37-truthy-falsy/index.html"><i>3.16</i>Truthy и Falsy</a><a class="chip" href="../../temy/38-logicheskie-znacheniya-i-none/index.html"><i>3.17</i><code>and</code>, <code>or</code> и <code>None</code></a><a class="chip" href="../../temy/45-kortezhi/index.html"><i>4.1</i>Кортежи</a><a class="chip" href="../../temy/46-slovari/index.html"><i>4.2</i>Словари</a><a class="chip" href="../../temy/47-metody-slovarey-1/index.html"><i>4.3</i>Методы словарей: часть 1</a><a class="chip chip--now" href="../../temy/48-metody-slovarey-2/index.html"><i>4.4</i>Методы словарей: часть 2</a></div>
+<p>Следите за тем, какие методы меняют словарь и что они возвращают. Каждое значение вводите с новой строки.</p></section>
+<nav class="contents"><b>На этой странице</b><ol><li><a href="#r1">Разбор 1. Выдача заказа</a></li><li><a href="#r2">Разбор 2. Группы по маршрутам</a></li><li><a href="#r3">Разбор 3. Сверка прайса</a></li><li><a href="#p1">Задача 4.4.1. Порядок имён</a></li><li><a href="#p2">Задача 4.4.2. Показания</a></li><li><a href="#p3">Задача 4.4.3. Снимок записей</a></li><li><a href="#p4">Задача 4.4.4. Снять бронь</a></li><li><a href="#p5">Задача 4.4.5. Первая попытка</a></li><li><a href="#p6">Задача 4.4.6. Последняя заявка</a></li><li><a href="#p7">Задача 4.4.7. Живой список</a></li><li><a href="#p8">Задача 4.4.8. Старая версия</a></li><li><a href="#p9">Задача 4.4.9. Два прайса</a></li><li><a href="#p10">Задача 4.4.10. Настройки профиля</a></li><li><a href="#p11">Задача 4.4.11. Новые имена</a></li><li><a href="#p12">Задача 4.4.12. Отмена двух действий</a></li><li><a href="#p13">Задача 4.4.13. История баллов</a></li><li><a href="#p14">Задача 4.4.14. Имена по аудиториям</a></li><li><a href="#p15">Задача 4.4.15. Изменённые оценки</a></li><li><a href="#check">Как проверить своё решение</a></li></ol></nav>
+<h2 id="solved"><span class="sec">§1</span>Разборы: как решать и оформлять</h2>
+<article class="task task--solved" id="r1">
+<header class="task__head"><span class="task__num">Разбор 1</span><h3 class="task__title">Выдача заказа</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Вводится код заказа. А стоит 300, Б стоит 0. Удалите заказ из словаря и выведите сумму или слово нет.</p>
+<h4>Как рассуждаем</h4><ol class="steps"><li>Применяем <code>pop()</code> к введённому коду.</li><li>При успехе метод удаляет запись и возвращает сумму.</li><li>Для неизвестного кода заранее задаём отдельный ответ.</li></ol>
+<figure class="code"><figcaption><span>main.py</span><span>решение</span></figcaption><pre>orders = {<span class="s">&quot;А&quot;</span>: <span class="n">300</span>, <span class="s">&quot;Б&quot;</span>: <span class="n">0</span>}
+code = <span class="f">input</span>()
+
+amount = orders.pop(code, <span class="s">&quot;нет&quot;</span>)
+<span class="f">print</span>(amount)</pre></figure>
+<figure class="code code--out"><figcaption><span>Вывод в терминал</span><span>синим — то, что ввёл пользователь</span></figcaption><pre><span class="typed">Б</span>
+0</pre></figure>
+<h4>Проверка на других данных</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">В</pre></div><div><b>Вывод</b><pre>нет</pre></div></div></div><div class="margin-note margin-note--warn"><b>Бесплатный заказ</b><p>Нулевая сумма должна попасть в ответ без замены словом нет.</p></div>
+</div></article>
+<article class="task task--solved" id="r2">
+<header class="task__head"><span class="task__num">Разбор 2</span><h3 class="task__title">Группы по маршрутам</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводятся число пассажиров, затем для каждого маршрут и имя. Выведите словарь списков пассажиров по маршрутам.</p>
+<h4>Как рассуждаем</h4><ol class="steps"><li>Первому пассажиру нужен новый список.</li><li>Метод <code>setdefault()</code> вернёт существующий список либо создаст его для нового маршрута.</li><li>Добавляем пассажира в полученный список. Порядок посадки сохранится.</li></ol>
+<figure class="code"><figcaption><span>main.py</span><span>решение</span></figcaption><pre>count = <span class="f">int</span>(<span class="f">input</span>())
+routes = {}
+<span class="k">for</span> _ <span class="k">in</span> <span class="f">range</span>(count):
+    route = <span class="f">input</span>()
+    name = <span class="f">input</span>()
+    group = routes.setdefault(route, [])
+    group.append(name)
+
+<span class="f">print</span>(routes)</pre></figure>
+<figure class="code code--out"><figcaption><span>Вывод в терминал</span><span>синим — то, что ввёл пользователь</span></figcaption><pre><span class="typed">3</span>
+<span class="typed">А</span>
+<span class="typed">Ян</span>
+<span class="typed">Б</span>
+<span class="typed">Ия</span>
+<span class="typed">А</span>
+<span class="typed">Лев</span>
+{&#x27;А&#x27;: [&#x27;Ян&#x27;, &#x27;Лев&#x27;], &#x27;Б&#x27;: [&#x27;Ия&#x27;]}</pre></figure>
+<h4>Проверка на других данных</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">0</pre></div><div><b>Вывод</b><pre>{}</pre></div></div></div><div class="margin-note margin-note--warn"><b>Возвращаемое значение</b><p>Метод <code>append()</code> меняет список. Не присваивайте его результат ключу маршрута.</p></div>
+</div></article>
+<article class="task task--solved" id="r3">
+<header class="task__head"><span class="task__num">Разбор 3</span><h3 class="task__title">Сверка прайса</h3><span class="level level--3" title="Сложность: повышенная"><i>★★★</i>повышенная</span></header>
+<div class="task__body"><p class="task__text">Исходные цены А и Б равны 10 и 20. Вводятся код и новая цена. Выведите список новых ключей и на следующей строке список ключей с изменённой ценой.</p>
+<h4>Как рассуждаем</h4><ol class="steps"><li>Сохраняем старые цены и создаём обновлённый словарь оператором объединения.</li><li>Разность представлений даёт добавленные ключи.</li><li>У общих ключей сравниваем цены. Одинаковые суммы в отчёт не включаем.</li></ol>
+<figure class="code"><figcaption><span>main.py</span><span>решение</span></figcaption><pre>old = {<span class="s">&quot;А&quot;</span>: <span class="n">10</span>, <span class="s">&quot;Б&quot;</span>: <span class="n">20</span>}
+code = <span class="f">input</span>()
+price = <span class="f">int</span>(<span class="f">input</span>())
+
+new = old | {code: price}
+added = new.keys() - old.keys()
+changed = []
+<span class="k">for</span> key <span class="k">in</span> old:
+    <span class="k">if</span> old[key] != new[key]:
+        changed.append(key)
+<span class="f">print</span>(<span class="f">sorted</span>(added))
+<span class="f">print</span>(changed)</pre></figure>
+<figure class="code code--out"><figcaption><span>Вывод в терминал</span><span>синим — то, что ввёл пользователь</span></figcaption><pre><span class="typed">А</span>
+<span class="typed">15</span>
+[]
+[&#x27;А&#x27;]</pre></figure>
+<h4>Проверка на других данных</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">В
+30</pre></div><div><b>Вывод</b><pre>[&#x27;В&#x27;]
+[]</pre></div></div></div><div class="margin-note margin-note--warn"><b>Сохраните обе версии</b><p>Если вызвать <code>update()</code> на исходном словаре, прежние цены для сравнения потеряются.</p></div>
+</div></article>
+<h2 id="practice"><span class="sec">§2</span>Задачи для самостоятельной работы</h2>
+<p>Решений здесь нет — только условие и примеры, на которых решение нужно проверить. Сложность отмечена звёздами: <b>★☆☆</b> — прямое применение главы, <b>★★☆</b> — нужно собрать несколько шагов, <b>★★★</b> — есть подвох или требуется догадка.</p>
+<div class="margin-note"><b>Ввод для всех 15 задач</b><p>Вводится число записей, затем для каждой записи имя и целое число на отдельных строках. При повторе имени остаётся последнее число, кроме задач, где нужно обработать каждую запись. Дальше вводятся указанные в условии данные.</p></div><article class="task" id="p1">
+<header class="task__head"><span class="task__num">Задача 4.4.1</span><h3 class="task__title">Порядок имён</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Выведите список ключей через <code>keys()</code> в порядке добавления.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">3
+В
+1
+А
+2
+В
+3</pre></div><div><b>Вывод</b><pre>[&#x27;В&#x27;, &#x27;А&#x27;]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">0</pre></div><div><b>Вывод</b><pre>[]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Преобразуйте представление в список.</p></details>
+</div></article>
+<article class="task" id="p2">
+<header class="task__head"><span class="task__num">Задача 4.4.2</span><h3 class="task__title">Показания</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Выведите список значений в порядке ключей.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">2
+Б
+3
+А
+3</pre></div><div><b>Вывод</b><pre>[3, 3]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">0</pre></div><div><b>Вывод</b><pre>[]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Используйте <code>values()</code>.</p></details>
+</div></article>
+<article class="task" id="p3">
+<header class="task__head"><span class="task__num">Задача 4.4.3</span><h3 class="task__title">Снимок записей</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Выведите список пар в порядке добавления ключей.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">2
+Б
+1
+А
+4</pre></div><div><b>Вывод</b><pre>[(&#x27;Б&#x27;, 1), (&#x27;А&#x27;, 4)]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">0</pre></div><div><b>Вывод</b><pre>[]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Передайте <code>items()</code> в <code>list()</code>.</p></details>
+</div></article>
+<article class="task" id="p4">
+<header class="task__head"><span class="task__num">Задача 4.4.4</span><h3 class="task__title">Снять бронь</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Вводится имя. Удалите его через <code>pop()</code> и выведите снятое количество или −1.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">1
+Ян
+0
+Ян</pre></div><div><b>Вывод</b><pre>0</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">0
+Ян</pre></div><div><b>Вывод</b><pre>-1</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>У метода есть запасной результат.</p></details>
+</div></article>
+<article class="task" id="p5">
+<header class="task__head"><span class="task__num">Задача 4.4.5</span><h3 class="task__title">Первая попытка</h3><span class="level level--1" title="Сложность: базовая"><i>★☆☆</i>базовая</span></header>
+<div class="task__body"><p class="task__text">Вводятся имя и балл. С помощью <code>setdefault()</code> сохраните балл только для нового имени. Выведите словарь.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">1
+Ян
+0
+Ян
+8</pre></div><div><b>Вывод</b><pre>{&#x27;Ян&#x27;: 0}</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">0
+Ия
+2</pre></div><div><b>Вывод</b><pre>{&#x27;Ия&#x27;: 2}</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Существующий ноль нужно сохранить.</p></details>
+</div></article>
+<article class="task" id="p6">
+<header class="task__head"><span class="task__num">Задача 4.4.6</span><h3 class="task__title">Последняя заявка</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Заберите через <code>popitem()</code> последнюю добавленную пару и выведите её. Для пустой очереди выведите нет.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">3
+А
+1
+Б
+2
+А
+3</pre></div><div><b>Вывод</b><pre>(&#x27;Б&#x27;, 2)</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">0</pre></div><div><b>Вывод</b><pre>нет</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Обновление ключа не меняет его место.</p></details>
+</div></article>
+<article class="task" id="p7">
+<header class="task__head"><span class="task__num">Задача 4.4.7</span><h3 class="task__title">Живой список</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Сохраните <code>keys()</code>, затем введите имя и число и запишите пару. Выведите список из сохранённого представления.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">1
+А
+4
+Б
+2</pre></div><div><b>Вывод</b><pre>[&#x27;А&#x27;, &#x27;Б&#x27;]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">1
+А
+4
+А
+0</pre></div><div><b>Вывод</b><pre>[&#x27;А&#x27;]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Преобразуйте в список после изменения.</p></details>
+</div></article>
+<article class="task" id="p8">
+<header class="task__head"><span class="task__num">Задача 4.4.8</span><h3 class="task__title">Старая версия</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">До добавления ещё одной пары «имя, число» сохраните список пар. Выведите старый список и новый на отдельных строках.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">1
+А
+4
+А
+9</pre></div><div><b>Вывод</b><pre>[(&#x27;А&#x27;, 4)]
+[(&#x27;А&#x27;, 9)]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">0
+Б
+2</pre></div><div><b>Вывод</b><pre>[]
+[(&#x27;Б&#x27;, 2)]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Сделайте снимок через <code>list()</code>.</p></details>
+</div></article>
+<article class="task" id="p9">
+<header class="task__head"><span class="task__num">Задача 4.4.9</span><h3 class="task__title">Два прайса</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводится второй словарь в том же формате. Обновите первый через <code>update()</code> и выведите его.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">2
+А
+1
+Б
+2
+1
+А
+8</pre></div><div><b>Вывод</b><pre>{&#x27;А&#x27;: 8, &#x27;Б&#x27;: 2}</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">0
+1
+Я
+7</pre></div><div><b>Вывод</b><pre>{&#x27;Я&#x27;: 7}</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>При пересечении ключей побеждает второй источник.</p></details>
+</div></article>
+<article class="task" id="p10">
+<header class="task__head"><span class="task__num">Задача 4.4.10</span><h3 class="task__title">Настройки профиля</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводится второй словарь с личными настройками. Через оператор объединения получите итог с приоритетом личных настроек. Выведите исходный первый и итоговый словари по строкам.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">1
+А
+1
+1
+А
+0</pre></div><div><b>Вывод</b><pre>{&#x27;А&#x27;: 1}
+{&#x27;А&#x27;: 0}</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">1
+Б
+8
+0</pre></div><div><b>Вывод</b><pre>{&#x27;Б&#x27;: 8}
+{&#x27;Б&#x27;: 8}</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Создайте третий словарь.</p></details>
+</div></article>
+<article class="task" id="p11">
+<header class="task__head"><span class="task__num">Задача 4.4.11</span><h3 class="task__title">Новые имена</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Вводится второй словарь. Выведите по алфавиту список имён, появившихся только во втором.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">1
+А
+1
+2
+Б
+3
+А
+4</pre></div><div><b>Вывод</b><pre>[&#x27;Б&#x27;]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">1
+А
+3
+0</pre></div><div><b>Вывод</b><pre>[]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Вычтите представления ключей в нужном порядке.</p></details>
+</div></article>
+<article class="task" id="p12">
+<header class="task__head"><span class="task__num">Задача 4.4.12</span><h3 class="task__title">Отмена двух действий</h3><span class="level level--2" title="Сложность: средняя"><i>★★☆</i>средняя</span></header>
+<div class="task__body"><p class="task__text">Удалите до двух последних добавленных пар. Выведите список удалённых пар в порядке удаления.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">3
+А
+1
+Б
+2
+В
+3</pre></div><div><b>Вывод</b><pre>[(&#x27;В&#x27;, 3), (&#x27;Б&#x27;, 2)]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">1
+А
+0</pre></div><div><b>Вывод</b><pre>[(&#x27;А&#x27;, 0)]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Перед каждым <code>popitem()</code> проверяйте словарь.</p></details>
+</div></article>
+<article class="task" id="p13">
+<header class="task__head"><span class="task__num">Задача 4.4.13</span><h3 class="task__title">История баллов</h3><span class="level level--3" title="Сложность: повышенная"><i>★★★</i>повышенная</span></header>
+<div class="task__body"><p class="task__text">Соберите все баллы каждого имени в список в порядке ввода. Выведите словарь.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">3
+А
+1
+Б
+2
+А
+3</pre></div><div><b>Вывод</b><pre>{&#x27;А&#x27;: [1, 3], &#x27;Б&#x27;: [2]}</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">0</pre></div><div><b>Вывод</b><pre>{}</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Вызов <code>setdefault()</code> возвращает список, в который можно добавлять.</p></details>
+</div></article>
+<article class="task" id="p14">
+<header class="task__head"><span class="task__num">Задача 4.4.14</span><h3 class="task__title">Имена по аудиториям</h3><span class="level level--3" title="Сложность: повышенная"><i>★★★</i>повышенная</span></header>
+<div class="task__body"><p class="task__text">Каждая запись задаёт имя и номер аудитории. Соберите по каждому номеру список имён в порядке ввода, учитывая все записи. Выведите словарь.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">3
+Ян
+2
+Ия
+1
+Лев
+2</pre></div><div><b>Вывод</b><pre>{2: [&#x27;Ян&#x27;, &#x27;Лев&#x27;], 1: [&#x27;Ия&#x27;]}</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">0</pre></div><div><b>Вывод</b><pre>{}</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Теперь ключом станет число.</p></details>
+</div></article>
+<article class="task" id="p15">
+<header class="task__head"><span class="task__num">Задача 4.4.15</span><h3 class="task__title">Изменённые оценки</h3><span class="level level--3" title="Сложность: повышенная"><i>★★★</i>повышенная</span></header>
+<div class="task__body"><p class="task__text">Вводится второй словарь. Выведите по алфавиту список тех имён, которые есть в обоих словарях, но с разными оценками.</p>
+<h4>Примеры для проверки</h4><div class="io"><div class="io__case"><span class="io__n">Пример 1</span><div><b>Ввод</b><pre class="typed-block">2
+А
+2
+Б
+3
+3
+А
+4
+Б
+3
+В
+5</pre></div><div><b>Вывод</b><pre>[&#x27;А&#x27;]</pre></div></div><div class="io__case"><span class="io__n">Пример 2</span><div><b>Ввод</b><pre class="typed-block">1
+А
+1
+0</pre></div><div><b>Вывод</b><pre>[]</pre></div></div></div><details class="hint"><summary>Подсказка</summary><p>Сначала найдите общие ключи, потом сравните значения.</p></details>
+</div></article>
+<h2 id="check"><span class="sec">§3</span>Как проверить своё решение</h2>
+<ol class="steps"><li>Запустите программу и введите значения из колонки «Ввод» — каждое значение отдельной строкой, после каждого <kbd>Enter</kbd>.</li><li>Сравните то, что напечатала программа, с колонкой «Вывод» — символ в символ: пробелы, двоеточия, количество знаков после точки.</li><li>Подсказки <code>input()</code> в примерах не показаны: текст подсказки у каждого свой, проверяется только результат.</li><li>Прогоните все примеры, а не только первый: второй обычно ловит ошибку, которую первый пропускает.</li></ol>
+<div class="margin-note"><b>Оформление, которое проверяют</b><p>Имена переменных называют смысл: <code>total_cost</code>, а не <code>x</code>. Данные — вверху, расчёт — отдельными строками, вывод — в конце. Одно и то же выражение не повторяется: результат сохраняется в переменную и дальше используется по имени.</p></div>
+<div class="pager"><a href="../4-3/index.html">← Задачи 4.3</a><a href="../../temy/48-metody-slovarey-2/index.html">Глава 4.4 в справочнике</a><a href="../index.html">К оглавлению задачника</a><a href="../4-5/index.html">Задачи 4.5 →</a></div>
+        <div class="colophon">
+          <span>Задачи к главе 4.4 · Методы словарей: часть 2 · Задачник по Python</span>
+          <span class="author-line">Автор: Макаров Максим Николаевич</span>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
